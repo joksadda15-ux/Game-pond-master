@@ -19,7 +19,12 @@
   // pictures for each fish id (new fish: add a line here + on the server)
   var ASSET = {
     clown: { h: S.ch, f: [S.c1, S.c2], bg: '#fde4d0' },
-    tang: { h: S.th, f: [S.t1, S.t2], bg: '#d8ecff' }
+    tang: { h: S.th, f: [S.t1, S.t2], bg: '#d8ecff' },
+    // s = size in the pond (1 = normal). More frames = smoother swimming.
+    turtle: { h: S.tuh, f: [S.tu1, S.tu2, S.tu3, S.tu4], bg: '#dff3cf', s: 1.1 },
+    koi: { h: S.koh, f: [S.ko1, S.ko2, S.ko3, S.ko4], bg: '#ffe6e2', s: 1.05 },
+    puffer: { h: S.puh, f: [S.pu1, S.pu2, S.pu3, S.pu4], bg: '#fff1c8', s: 1 },
+    angel: { h: S.anh, f: [S.an1, S.an2, S.an3, S.an4], bg: '#ece4ff', s: 1 }
   };
   var TABS = [['pond', '🌊', 'Pond'], ['fish', '🐟', 'Fish'], ['task', '📅', 'Tasks'], ['friends', '🎁', 'Friends'], ['profile', '😎', 'Profile']];
   // icon, text, button label (rewards come from the server)
@@ -83,7 +88,8 @@
   function buildFish() {
     FISH = CFG.catalog.map(function (c) {
       var a = ASSET[c.id] || ASSET.clown;
-      return { id: c.id, n: c.n, p: c.p, i: c.i, h: a.h, f: a.f, bg: a.bg };
+      a.f.forEach(function (u) { var im = new Image(); im.src = u; }); // load all swim frames early
+      return { id: c.id, n: c.n, p: c.p, i: c.i, h: a.h, f: a.f, bg: a.bg, s: a.s || 1 };
     });
     for (var k = FISH.length + 1; k <= CFG.maxPond; k++) FISH.push({ id: 'x' + k, n: 'Fish #' + k, lock: 1 });
   }
@@ -222,7 +228,7 @@
     var fs = st.pond.map(function (id, i) {
       G.pos[i] = G.pos[i] || rp();
       var p = G.pos[i], f = by(id);
-      return '<div class="f" data-i="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%"><img alt="" src="' + f.f[0] + '" style="transform:scaleX(' + p.d + ')"></div>';
+      return '<div class="f" data-i="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%;width:' + (21 * f.s) + '%"><img alt="" src="' + f.f[0] + '" style="transform:scaleX(' + p.d + ')"></div>';
     }).join('');
     return '<div class="scene">' + tr + '<div class="fence"></div>' + sides +
       '<div class="hud"><div class="pill"><span class="avs"><img alt="" src="' + S.ch + '"></span><span><b style="font-size:19px">' + esc((ME.name || 'Guest').slice(0, 10)) + '</b><small>@' + esc(ME.username || 'guest') + '</small></span></div>' +
@@ -298,12 +304,13 @@
     setTimeout(roam, 80);
     G.t1 = setInterval(function () {
       fr++;
-      if (fr % 12 === 0) roam();
+      if (fr % 24 === 0) roam();
       document.querySelectorAll('.f').forEach(function (e) {
         var f = by(st.pond[+e.dataset.i]);
-        if (f) e.firstChild.src = f.f[fr % 2];
+        // 2-frame fish change every 0.5s, 4-frame fish every 0.25s (smoother)
+        if (f) e.firstChild.src = f.f[Math.floor(fr / (f.f.length > 2 ? 1 : 2)) % f.f.length];
       });
-    }, 500);
+    }, 250);
     G.t2 = setInterval(function () {
       var c = $('#cp');
       if (c) c.textContent = pend() + ' / ' + cap();
