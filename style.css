@@ -23,7 +23,7 @@ body{background:#2a6e12;color:var(--ink);font-family:Nunito,"Segoe UI",system-ui
 .water{position:absolute;left:10%;right:10%;top:13.5%;bottom:13.5%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 35% 25%,#8fe6ff,#2aa7e6 55%,#0f6fb5);box-shadow:inset 0 6px 14px #0006,inset 0 0 0 3px #ffffff40}
 .rays{position:absolute;inset:0;background:repeating-linear-gradient(105deg,#ffffff1f 0 26px,transparent 26px 80px);animation:sway 8s ease-in-out infinite alternate}@keyframes sway{to{transform:translateX(30px)}}
 .sp{position:absolute;pointer-events:none;height:auto;filter:drop-shadow(0 3px 2px #0004)}
-.f{position:absolute;width:21%;transform:translate(-50%,-50%);transition:left 6s linear,top 6s ease-in-out;cursor:pointer;filter:drop-shadow(0 6px 5px #0005)}.f img{width:100%;display:block;transition:transform .4s}
+.f{position:absolute;width:21%;transform:translate(-50%,-50%);transition:left 6s linear,top 6s ease-in-out;cursor:pointer;filter:brightness(1.1) saturate(1.12) drop-shadow(0 6px 5px #0005)}.f img{width:100%;display:block;transition:transform .4s;animation:bob 2.4s ease-in-out infinite}.f:nth-child(odd) img{animation-delay:-1.2s}@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4%}}
 .bub{position:absolute;bottom:-10px;width:10px;height:10px;border-radius:50%;border:2px solid #fffc;animation:up linear infinite}@keyframes up{to{transform:translateY(-300px)}}
 .cbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:10px;align-items:center;background:#eef2dcf0;border:3px solid #fff;border-radius:28px;padding:8px;box-shadow:0 5px 0 #0002;z-index:6;color:#3a4a28}
 .cbar .inf{flex:none;text-align:center;padding:0 6px;line-height:1.1}.cbar .inf b{font-size:20px;display:block}.cbar .inf small{color:#7d8f69;font-size:12px}
@@ -38,7 +38,7 @@ body{background:#2a6e12;color:var(--ink);font-family:Nunito,"Segoe UI",system-ui
 .bd{padding:6px 14px 20px}
 .cd{background:var(--card);border:2px solid var(--cardb);border-radius:24px;padding:12px;margin-bottom:12px;box-shadow:0 3px 0 #0000000d}
 .cd.g{background:linear-gradient(#6fcf55,#2f8f2f);border-color:#2a7a2a;color:#fff}
-.shop{display:flex;gap:12px;align-items:center}.tile{width:104px;height:112px;border-radius:20px;flex:none;display:grid;place-items:center}.tile img{width:90%}
+.shop{display:flex;gap:12px;align-items:center}.tile{width:104px;height:112px;border-radius:20px;flex:none;display:grid;place-items:center}.tile img{width:90%;filter:brightness(1.08) saturate(1.1)}
 .shop h3{margin:0 0 4px;font:800 22px Nunito}.tag{display:inline-block;background:#d5e8b6;color:#2d6b14;border-radius:999px;padding:3px 12px;font-size:14px}
 .qty{display:flex;align-items:center;gap:8px;margin:8px 0}.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font:800 20px Nunito;color:var(--ink);box-shadow:0 2px 0 #0002;cursor:pointer}.qty span{min-width:34px;text-align:center;background:var(--g2);color:#fff;border-radius:999px;padding:4px 10px}
 .price{display:flex;align-items:center;gap:6px;color:var(--gold);font:400 24px var(--hf)}.price .cn{width:26px;height:26px;border-width:2px;box-shadow:inset 0 0 0 3px #ffd24d}
@@ -51,7 +51,7 @@ body{background:#2a6e12;color:var(--ink);font-family:Nunito,"Segoe UI",system-ui
 .st{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--cardb)}.big2{font:400 38px var(--hf);text-align:center}
 .av2{width:110px;height:110px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(#7fe0ff,#1e8fd0);border:5px solid #fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 0 #0002}.av2 img{width:92%}
 .toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:999px;z-index:30;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.f,.f img{transition:none}.bub,.rays{animation:none}}
+@media (prefers-reduced-motion:reduce){.f,.f img{transition:none;animation:none}.bub,.rays{animation:none}}
 /* ---- added for the online version ---- */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
