@@ -18,8 +18,8 @@
 
   // pictures for each fish id (new fish: add a line here + on the server)
   var ASSET = {
-    clown: { h: S.ch, f: [S.c1, S.c2], bg: '#fde4d0' },
-    tang: { h: S.th, f: [S.t1, S.t2], bg: '#d8ecff' },
+    clown: { h: S.ch, f: [S.c1, S.c2, S.c3, S.c4], bg: '#fde4d0', s: 1 },
+    tang: { h: S.th, f: [S.t1, S.t2, S.t3, S.t4], bg: '#d8ecff', s: 1 },
     // s = size in the pond (1 = normal). More frames = smoother swimming.
     turtle: { h: S.tuh, f: [S.tu1, S.tu2, S.tu3, S.tu4], bg: '#dff3cf', s: 1.1 },
     koi: { h: S.koh, f: [S.ko1, S.ko2, S.ko3, S.ko4], bg: '#ffe6e2', s: 1.05 },
