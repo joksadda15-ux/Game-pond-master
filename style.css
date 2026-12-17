@@ -55,9 +55,23 @@ a.bt{display:inline-block;text-decoration:none;text-align:center}
 .fatal .big{font-size:74px;line-height:1}
 .fatal h2{margin:0;font:400 30px var(--hf);color:#fff;-webkit-text-stroke:6px #1b4a9c;paint-order:stroke fill}
 .fatal p{margin:0;max-width:300px;color:var(--ink)}
-.load{min-height:100%;display:grid;place-items:center;background:linear-gradient(#3fb0ff,#8fd3ff 40%,var(--cream) 70%)}
-.load span{font:400 26px var(--hf);color:#fff;-webkit-text-stroke:5px #1b4a9c;paint-order:stroke fill;animation:pulse 1.2s ease-in-out infinite alternate}
-@keyframes pulse{to{transform:scale(1.08)}}
+.load{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(#8fdcff,#2aa9f0 38%,#0b63b8);color:#fff}
+#app:has(.load) #bar{display:none}
+.load h1{margin:0;text-align:center;font:400 60px/.95 var(--hf);color:#fff;-webkit-text-stroke:9px #0b3f7a;paint-order:stroke fill}
+.load h1 em{display:block;font-style:normal;color:#ffd045}
+.lpond{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#bff0ff,#35b6ee 65%,#1784cf);border:8px solid #fff;box-shadow:0 0 0 8px #ffffff40,0 12px 24px #0004}
+.lpond img{width:72%;animation:lswim 1.6s ease-in-out infinite alternate}
+@keyframes lswim{from{transform:translate(-10px,6px) rotate(-8deg)}to{transform:translate(10px,-6px) rotate(8deg)}}
+.lbar{width:70%;height:22px;padding:3px;border-radius:20px;background:#0b3f7a;border:2px solid #fff}
+.lbar b{display:block;height:100%;border-radius:20px;background:linear-gradient(#ffe27a,#f5a817);animation:lfill 14s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes lfill{from{width:6%}to{width:94%}}
+.load span{font:400 22px var(--hf)}
+.load small{font-size:13px;opacity:0;animation:lshow .5s 7s forwards}
+@keyframes lshow{to{opacity:.9}}
+.bb{position:absolute;bottom:-40px;left:12%;width:18px;height:18px;border-radius:50%;border:2px solid #fff9;background:#fff3;animation:lrise 6s linear infinite}
+.bb:nth-child(2){left:30%;width:10px;height:10px;animation-delay:-2s}.bb:nth-child(3){left:58%;width:26px;height:26px;animation-delay:-4s}.bb:nth-child(4){left:76%;animation-delay:-1s}.bb:nth-child(5){left:90%;width:12px;height:12px;animation-delay:-3s}
+@keyframes lrise{to{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){.bb,.lpond img{animation:none}}
 /* ---- new full-screen pond ---- */
 .scene{background:#2a6e12}
 .pw .layer,.pw .full{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
