@@ -94,3 +94,23 @@ a.bt{display:inline-block;text-decoration:none;text-align:center}
 .dep .cp span{flex:1;word-break:break-all;font-size:14px}
 .dep .warn{margin-top:8px;font-size:13px;color:#b0541a}
 .pw{position:absolute;inset:0;overflow:hidden;touch-action:none}
+
+/* ---- two-currency update ---- */
+.hud2 .pill.n{padding:4px 8px 4px 5px;gap:5px}.hud2 .pill.n b{font-size:16px}.hud2 .pill.n small{font-size:9px}
+.cn.pn{background:radial-gradient(#b8f5ff,#19a8d8);border-color:#0a7aa5;box-shadow:inset 0 0 0 4px #6fdcff}
+.cd.pg2{background:linear-gradient(#4fb8e8,#1e72b8);border-color:#1a5f9a}
+.seg{display:flex;gap:6px;background:var(--card);border:2px solid var(--cardb);border-radius:999px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;border-radius:999px;padding:10px;background:none;font:400 18px var(--hf);color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--g2);color:#fff;box-shadow:0 3px 0 var(--g3)}
+.usd{color:var(--mute);font-size:15px;margin-top:6px}
+.tile.ft{position:relative;width:90px;height:96px}.tile.ft svg{width:58px;height:58px}.tile.ft em{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:26px}
+.adr{margin-top:8px;border-top:1px dashed var(--cardb);padding-top:8px}
+.sheet{max-height:82%;display:flex;flex-direction:column}
+.chips{display:flex;gap:6px;margin-bottom:6px}
+.chip{flex:1;position:relative;border:3px solid transparent;border-radius:16px;background:var(--c);padding:6px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;font-family:Nunito;color:#3a4a28}
+.chip em{font-style:normal;font-size:24px;line-height:1.1}.chip b{font-size:15px}.chip.zero{opacity:.45}.chip.on{border-color:var(--g2);box-shadow:0 3px 0 var(--g3)}
+.fhint{font-size:13px;color:var(--mute);margin:2px 2px 8px}.fhint a{color:#1b6fd0;text-decoration:underline;cursor:pointer}
+.flist{overflow-y:auto;flex:1;min-height:0}
+.fr{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--cardb);border-radius:18px;padding:6px 10px 6px 6px;margin-bottom:6px}
+.fr small{display:block;color:var(--mute);font-size:13px}.tile.s{width:56px;height:52px;border-radius:14px}
+.inp{flex:1;width:100%;min-width:0;border:2px solid var(--cardb);background:#fff9;border-radius:14px;padding:11px;color:var(--ink);font:800 15px Nunito}
