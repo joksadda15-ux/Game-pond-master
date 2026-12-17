@@ -71,16 +71,29 @@
     try { ambient.s.stop(); ambient.lfo.stop(); } catch (e) { /* ignore */ }
     ambient = null;
   }
+  // background music (only while the pond screen is open)
+  var mus = null, wantMusic = false, unlocked = false;
+  function syncMusic() {
+    if (!mus) {
+      try { mus = new Audio('pond-music.mp3'); mus.loop = true; mus.volume = 0.45; mus.preload = 'auto'; } catch (e) { return; }
+    }
+    if (on && wantMusic && unlocked && !document.hidden) {
+      var p = mus.play(); if (p && p.catch) p.catch(function () { /* blocked until the next tap */ });
+    } else mus.pause();
+  }
+  document.addEventListener('visibilitychange', syncMusic);
   w.Snd = {
+    music: function (yes) { wantMusic = !!yes; syncMusic(); },
     play: play,
     isOn: function () { return on; },
     toggle: function () {
       on = !on;
       try { localStorage.setItem('pm_snd', on ? '1' : '0'); } catch (e) { /* ignore */ }
       if (on) { startAmbient(); play('click'); } else stopAmbient();
+      syncMusic();
       return on;
     },
     // browsers only allow sound after a tap: call on the first touch
-    unlock: function () { if (on) { ac(); startAmbient(); } }
+    unlock: function () { unlocked = true; if (on) { ac(); startAmbient(); } syncMusic(); }
   };
 })(window);
