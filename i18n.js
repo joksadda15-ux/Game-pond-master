@@ -5,6 +5,11 @@
   var LANGS = [['en', 'English', 'EN'], ['bn', 'বাংলা', 'BN'], ['hi', 'हिन्दी', 'HI'], ['ru', 'Русский', 'RU']];
   var L = {};
   L.en = {
+    pr_channels: 'Our Channels', ch_support: 'Support Channel', ch_payout: 'Payout Channel', ch_promo: 'Promo Redeem Channel', ch_official: 'Official Channel',
+    profile: 'Profile', pr_title: 'My Profile', pr_sub: 'Your balance & more', pr_vip: 'VIP Member', pr_member: 'Member', pr_today: 'Joined: today', pr_ago: 'Joined: {n} days ago',
+    pr_verified: 'Account Verified', pr_review: 'Under review', pr_last: 'last {n}', pr_nohist: 'No deposits or withdrawals yet', pr_promo: 'Promo',
+    pr_ref: 'Referral Center', pr_settings: 'Settings', pr_support: 'Support', pr_about: 'About Pond Master',
+    pr_aboutx: 'Pond Master: feed your fish, earn $POND and withdraw it to your TON wallet. Invite friends and complete tasks for extra rewards.',
     pond: 'Pond', fish: 'Fish', tasks: 'Tasks', friends: 'Friends', wallet: 'Wallet',
     coins: 'COINS', inpond: 'FISH IN POND', collect: 'Collect', feed: 'Feed', perh: 'coins/h',
     gold: 'GOLD', hungry: 'hungry', feedshop: 'Feed', maxed: 'MAX', own2: 'Owned {a}/{b}', boughtd: 'Bought today {a}/{b}', noads: 'no ads',
@@ -42,6 +47,11 @@
     m_nocoins: 'Not enough coins', m_nothing: 'Nothing to collect yet', m_nopay: 'No new payment found yet'
   };
   L.bn = {
+    pr_channels: 'আমাদের চ্যানেল', ch_support: 'সাপোর্ট চ্যানেল', ch_payout: 'পেআউট চ্যানেল', ch_promo: 'প্রোমো রিডিম চ্যানেল', ch_official: 'অফিসিয়াল চ্যানেল',
+    profile: 'প্রোফাইল', pr_title: 'আমার প্রোফাইল', pr_sub: 'আপনার ব্যালেন্স ও আরও', pr_vip: 'ভিআইপি সদস্য', pr_member: 'সদস্য', pr_today: 'যোগ দিয়েছেন: আজ', pr_ago: 'যোগ দিয়েছেন: {n} দিন আগে',
+    pr_verified: 'অ্যাকাউন্ট ভেরিফাইড', pr_review: 'রিভিউতে আছে', pr_last: 'শেষ {n}টি', pr_nohist: 'এখনো কোনো ডিপোজিট বা উইথড্র নেই', pr_promo: 'প্রোমো',
+    pr_ref: 'রেফারেল সেন্টার', pr_settings: 'সেটিংস', pr_support: 'সাপোর্ট', pr_about: 'পন্ড মাস্টার সম্পর্কে',
+    pr_aboutx: 'পন্ড মাস্টার: মাছকে খাওয়ান, $POND আয় করুন এবং আপনার TON ওয়ালেটে উইথড্র করুন। বন্ধুদের ইনভাইট করুন ও টাস্ক করে বাড়তি পুরস্কার পান।',
     pond: 'পুকুর', fish: 'মাছ', tasks: 'টাস্ক', friends: 'বন্ধু', wallet: 'ওয়ালেট',
     coins: 'কয়েন', inpond: 'পুকুরে মাছ', collect: 'সংগ্রহ', feed: 'খাওয়ান', perh: 'কয়েন/ঘণ্টা',
     gold: 'গোল্ড', hungry: 'ক্ষুধার্ত', feedshop: 'খাবার', maxed: 'সর্বোচ্চ', own2: 'আছে {a}/{b}', boughtd: 'আজ কেনা {a}/{b}', noads: 'বিজ্ঞাপন নেই',
@@ -79,6 +89,11 @@
     m_nocoins: 'যথেষ্ট কয়েন নেই', m_nothing: 'সংগ্রহ করার মতো কিছু নেই', m_nopay: 'নতুন পেমেন্ট পাওয়া যায়নি'
   };
   L.hi = {
+    pr_channels: 'हमारे चैनल', ch_support: 'सपोर्ट चैनल', ch_payout: 'पेआउट चैनल', ch_promo: 'प्रोमो रिडीम चैनल', ch_official: 'ऑफ़िशियल चैनल',
+    profile: 'प्रोफ़ाइल', pr_title: 'मेरी प्रोफ़ाइल', pr_sub: 'आपका बैलेंस और बहुत कुछ', pr_vip: 'VIP सदस्य', pr_member: 'सदस्य', pr_today: 'जुड़े: आज', pr_ago: 'जुड़े: {n} दिन पहले',
+    pr_verified: 'अकाउंट वेरिफाइड', pr_review: 'समीक्षा में', pr_last: 'पिछले {n}', pr_nohist: 'अभी कोई डिपॉज़िट या विदड्रॉ नहीं', pr_promo: 'प्रोमो',
+    pr_ref: 'रेफ़रल सेंटर', pr_settings: 'सेटिंग्स', pr_support: 'सपोर्ट', pr_about: 'Pond Master के बारे में',
+    pr_aboutx: 'Pond Master: मछलियों को खिलाएँ, $POND कमाएँ और अपने TON वॉलेट में निकालें। दोस्तों को बुलाएँ और टास्क पूरे करके अतिरिक्त इनाम पाएँ।',
     pond: 'तालाब', fish: 'मछली', tasks: 'टास्क', friends: 'दोस्त', wallet: 'वॉलेट',
     coins: 'कॉइन', inpond: 'तालाब में मछली', collect: 'इकट्ठा करें', feed: 'खिलाएँ', perh: 'कॉइन/घंटा',
     empty: 'तालाब खाली है – मछली खरीदें!',
@@ -105,6 +120,11 @@
     m_nocoins: 'कॉइन कम हैं', m_nothing: 'अभी इकट्ठा करने को कुछ नहीं', m_nopay: 'नया पेमेंट नहीं मिला'
   };
   L.ru = {
+    pr_channels: 'Наши каналы', ch_support: 'Канал поддержки', ch_payout: 'Канал выплат', ch_promo: 'Канал промокодов', ch_official: 'Официальный канал',
+    profile: 'Профиль', pr_title: 'Мой профиль', pr_sub: 'Ваш баланс и не только', pr_vip: 'VIP-участник', pr_member: 'Участник', pr_today: 'Регистрация: сегодня', pr_ago: 'Регистрация: {n} дн. назад',
+    pr_verified: 'Аккаунт подтверждён', pr_review: 'На проверке', pr_last: 'последние {n}', pr_nohist: 'Пока нет пополнений и выводов', pr_promo: 'Промо',
+    pr_ref: 'Реферальный центр', pr_settings: 'Настройки', pr_support: 'Поддержка', pr_about: 'О Pond Master',
+    pr_aboutx: 'Pond Master: кормите рыб, зарабатывайте $POND и выводите на кошелёк TON. Приглашайте друзей и выполняйте задания за дополнительные награды.',
     pond: 'Пруд', fish: 'Рыбы', tasks: 'Задания', friends: 'Друзья', wallet: 'Кошелёк',
     coins: 'МОНЕТЫ', inpond: 'РЫБ В ПРУДУ', collect: 'Собрать', feed: 'Кормить', perh: 'монет/ч',
     empty: 'Пруд пуст – купите рыбу!',
