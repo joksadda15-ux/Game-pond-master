@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Pond Master</title>
+<!-- FILE PATH: /index.html  (put directly in the main page of repo: pond master (game repo), no folder) -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2a6e12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style id="ld-css">
+.load.ld{display:block;gap:0;padding:0;background:#36b4f5;container-type:inline-size;font-family:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+.ld .ldsc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ld .ldcl{animation:ldcl 40s linear infinite alternate}.ld .ldcl.b{animation-duration:55s;animation-direction:alternate-reverse}
+@keyframes ldcl{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.ld .ldov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:4.5cqh 6cqw 3.4cqh}
+.ld .ldlg{position:relative;width:78cqw;margin-top:3cqw;flex:none}
+.ld .ldcr{position:absolute;left:12%;top:-9cqw;width:19cqw;transform:rotate(-6deg);z-index:2;filter:drop-shadow(0 1cqw 0 #0003)}
+.ld .ldpk{position:relative;text-align:center;padding:2.5cqw 4cqw 9.5cqw;border-radius:6cqw;border:1cqw solid #7a3f12;background:repeating-linear-gradient(90deg,#0000 0,#0000 14cqw,#6a2f0a33 14cqw,#6a2f0a33 14.6cqw),linear-gradient(#f6a54a,#e08a2c 55%,#bf6a1c);box-shadow:inset 0 1cqw 0 #ffd79aaa,inset 0 -1cqw 0 #8a4a10aa,0 2cqw 0 #5a2e0a,0 4cqw 5cqw #0004}
+.ld .ldt1,.ld .ldt2{display:block;line-height:.92;paint-order:stroke fill;letter-spacing:.2cqw}
+.ld .ldt1{font-size:19cqw;color:#59b4ff;-webkit-text-stroke:3.2cqw #fff;text-shadow:0 1.2cqw 0 #1b4a9c,0 0 0 #1b4a9c}
+.ld .ldt2{font-size:22cqw;color:#ffd62e;-webkit-text-stroke:3.2cqw #7a3f12;text-shadow:0 1.4cqw 0 #7a3f12;margin-top:-1.5cqw}
+.ld .ldrb{position:absolute;left:5%;right:5%;bottom:-3cqw;padding:1.6cqw 2cqw;border-radius:4cqw;border:.9cqw solid #7a3f12;background:linear-gradient(#fff2c8,#f3d896);color:#5a2e0a;font-size:6.4cqw;box-shadow:0 1cqw 0 #5a2e0a;white-space:nowrap}
+.ld .ldlv{position:absolute;width:15cqw;height:15cqw;z-index:2}.ld .ldlv.a{left:-7cqw;top:3cqw}.ld .ldlv.b{left:-8cqw;top:25cqw;transform:rotate(-30deg)}.ld .ldlv.c{right:-7cqw;top:3cqw;transform:scaleX(-1)}.ld .ldlv.d{right:-8cqw;top:25cqw;transform:scaleX(-1) rotate(-30deg)}
+.ld .ldfw{position:relative;flex:1;min-height:0;width:100%}
+.ld .ldfish{position:absolute;left:50%;bottom:6cqw;width:46cqw;margin-left:-23cqw;transform-origin:50% 100%;animation:ldjump 2.4s ease-in-out infinite;filter:drop-shadow(0 1.2cqw 0 #0002)}
+@keyframes ldjump{0%,100%{transform:translateY(5cqw) rotate(-6deg)}50%{transform:translateY(-3cqw) rotate(5deg)}}
+.ld .ldspl{position:absolute;left:50%;bottom:-9cqw;width:62cqw;margin-left:-31cqw;animation:ldspl 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes ldspl{0%,100%{transform:scale(.9)}50%{transform:scale(1.04)}}
+.ld .ldpb{width:100%;height:11.5cqw;padding:1.1cqw;border-radius:8cqw;background:#0e3f8c;border:1cqw solid #fff;box-shadow:0 1.5cqw 0 #0a3070,0 0 0 1cqw #ffffff55;position:relative;flex:none}
+.ld .ldpf{height:100%;width:6%;border-radius:8cqw;background:linear-gradient(#ffe97a,#f5b01a 60%,#e8970c);box-shadow:inset 0 .8cqw 0 #fff8;transition:width .25s linear}
+.ld .ldpn{position:absolute;inset:0;display:grid;place-items:center;font-size:6.6cqw;color:#fff;-webkit-text-stroke:1.2cqw #0b3f7a;paint-order:stroke fill}
+.ld .ldls{margin-top:3cqw;font-size:11cqw;color:#fff;-webkit-text-stroke:2cqw #0b3f7a;paint-order:stroke fill;text-shadow:0 1cqw 0 #0b3f7a;flex:none;line-height:1}
+.ld .ldlw{display:flex;align-items:center;gap:3cqw;width:100%;margin-top:2.6cqw;flex:none}
+.ld .ldlw i{flex:1;height:.6cqw;background:#fff;border-radius:1cqw;opacity:.85}
+.ld .ldlw b{font-weight:400;font-size:5.2cqw;font-style:italic;color:#fff;-webkit-text-stroke:1cqw #0b3f7a;paint-order:stroke fill;text-align:center;line-height:1.1}
+.ld .ldtp{display:flex;align-items:center;gap:3.5cqw;width:100%;margin-top:4cqw;padding:2.6cqw 4cqw;border-radius:5cqw;border:.9cqw solid #c58a45;background:linear-gradient(#fff8e2,#f6e3b4);box-shadow:0 1.2cqw 0 #8a5a22,0 3cqw 4cqw #0003;flex:none;min-height:17cqw}
+.ld .ldtp svg{width:11cqw;height:13cqw;flex:none}
+.ld .ldtp b{flex:1;font-weight:400;font-size:5.3cqw;line-height:1.2;color:#3a2a14;font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-weight:800;text-align:center;transition:opacity .25s}
+.ld .ldtp b.out{opacity:0}
+.ld .ldbu{position:absolute;border-radius:50%;border:.5cqw solid #ffffffcc;background:radial-gradient(circle at 30% 30%,#fff9,#fff2);animation:ldbu 7s linear infinite}
+@keyframes ldbu{from{transform:translateY(0)}to{transform:translateY(-70cqh)}}
+@media (prefers-reduced-motion:reduce){.ld .ldcl,.ld .ldfish,.ld .ldspl,.ld .ldbu{animation:none}}
+</style>
+
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="tree" viewBox="0 0 100 110"><rect x="42" y="68" width="16" height="38" rx="5" fill="#8a5a2b" stroke="#4a2c10" stroke-width="3"/><g stroke="#1f5a14" stroke-width="3"><circle cx="28" cy="56" r="24" fill="#3f9a2b"/><circle cx="72" cy="56" r="24" fill="#3f9a2b"/><circle cx="50" cy="38" r="34" fill="#4cb534"/></g><g fill="#ff5a4a"><circle cx="38" cy="30" r="5"/><circle cx="62" cy="42" r="5"/><circle cx="28" cy="58" r="5"/><circle cx="74" cy="62" r="5"/><circle cx="50" cy="56" r="5"/></g></symbol><symbol id="bush" viewBox="0 0 80 50"><g stroke="#1f5a14" stroke-width="3" fill="#56c13a"><circle cx="22" cy="32" r="16"/><circle cx="58" cy="32" r="16"/><circle cx="40" cy="24" r="20"/></g><g fill="#fff"><circle cx="30" cy="22" r="4"/><circle cx="54" cy="28" r="4"/><circle cx="40" cy="36" r="4"/></g></symbol><symbol id="rock" viewBox="0 0 60 40"><path d="M4 36 Q2 16 20 10 Q36 2 50 16 Q60 28 54 36Z" fill="#9aa1a8" stroke="#4d555c" stroke-width="3"/><path d="M16 18 Q26 10 36 14" stroke="#c9ced2" stroke-width="4" fill="none" stroke-linecap="round"/></symbol><symbol id="lily" viewBox="0 0 50 36"><ellipse cx="25" cy="18" rx="22" ry="15" fill="#4cc23a" stroke="#1f7a1a" stroke-width="3"/><path d="M25 18 L47 9" stroke="#3aa8e0" stroke-width="5"/></symbol><symbol id="reed" viewBox="0 0 64 84"><g stroke-linecap="round" fill="none"><path d="M18 82 Q14 50 20 18" stroke="#2f7a2a" stroke-width="4"/><path d="M32 82 Q34 46 30 6" stroke="#3a9a32" stroke-width="4"/><path d="M46 82 Q52 52 44 24" stroke="#2f7a2a" stroke-width="4"/><path d="M26 82 Q8 62 6 44" stroke="#48b03c" stroke-width="3.5"/></g><g fill="#8a4f24" stroke="#4a2810" stroke-width="2"><rect x="27.5" y="2" width="7" height="22" rx="3.5"/><rect x="16" y="14" width="7" height="18" rx="3.5"/><rect x="41" y="20" width="7" height="18" rx="3.5"/></g></symbol><symbol id="lotus" viewBox="0 0 50 36"><ellipse cx="25" cy="22" rx="22" ry="13" fill="#4cc23a" stroke="#1f7a1a" stroke-width="3"/><path d="M25 22 L47 15" stroke="#3aa8e0" stroke-width="4"/><g stroke="#c2406a" stroke-width="2" fill="#ff8fb4"><path d="M25 20 Q15 14 18 4 Q25 8 25 20Z"/><path d="M25 20 Q35 14 32 4 Q25 8 25 20Z"/><path d="M25 20 Q12 20 10 11 Q20 11 25 20Z"/><path d="M25 20 Q38 20 40 11 Q30 11 25 20Z"/></g><circle cx="25" cy="15" r="3.4" fill="#ffd45a"/></symbol></defs></svg>
+<div id="app"><div id="view"><div class="load ld"><svg class="ldsc" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="ldsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ea6f2"/><stop offset=".6" stop-color="#7fd8fb"/><stop offset="1" stop-color="#b8eefc"/></linearGradient>
+<linearGradient id="ldwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46c6f7"/><stop offset=".45" stop-color="#1c97e4"/><stop offset="1" stop-color="#0a56b0"/></linearGradient>
+<radialGradient id="ldsun" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<g id="ldcloud"><ellipse cx="0" cy="0" rx="34" ry="14" fill="#fff"/><ellipse cx="-22" cy="4" rx="22" ry="11" fill="#fff"/><ellipse cx="24" cy="4" rx="24" ry="12" fill="#fff"/><ellipse cx="2" cy="-10" rx="20" ry="13" fill="#fff"/></g>
+<g id="ldlily"><ellipse cx="0" cy="0" rx="36" ry="11" fill="#47c13a" stroke="#1f7a1a" stroke-width="2.5"/><path d="M0 0L34 -5" stroke="#2f9a2a" stroke-width="2.5"/></g>
+<g id="ldlotus"><path d="M0 -4Q-12 -12 -9 -28Q0 -20 0 -4ZM0 -4Q12 -12 9 -28Q0 -20 0 -4ZM0 -4Q-20 -4 -22 -18Q-8 -16 0 -4ZM0 -4Q20 -4 22 -18Q8 -16 0 -4Z" fill="#ffa6c4" stroke="#d2517f" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="-12" r="4" fill="#ffd45a"/></g>
+<g id="ldweed"><path d="M0 0Q-10 -40 -4 -90Q6 -50 0 0Z" fill="#3fb83a" stroke="#1f7a1a" stroke-width="2"/><path d="M6 0Q22 -30 16 -70Q4 -36 6 0Z" fill="#58cc46" stroke="#1f7a1a" stroke-width="2"/><path d="M-6 0Q-26 -24 -22 -58Q-6 -30 -6 0Z" fill="#48c040" stroke="#1f7a1a" stroke-width="2"/></g>
+<g id="ldtree"><rect x="-4" y="0" width="8" height="26" rx="3" fill="#8a5a2b" stroke="#4a2c10" stroke-width="2"/><circle cx="-14" cy="-4" r="16" fill="#3f9a2b"/><circle cx="14" cy="-4" r="16" fill="#3f9a2b"/><circle cx="0" cy="-18" r="20" fill="#4cb534"/></g>
+<g id="ldrock"><path d="M0 40Q-4 14 22 8Q46 0 66 16Q84 30 80 40Z" fill="#9ba3aa" stroke="#4d555c" stroke-width="2.5"/><path d="M18 20Q34 10 50 14" stroke="#d3d8dc" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="ldfish"><path d="M0 0Q22 -22 50 0Q22 22 0 0ZM50 0L70 -14L70 14Z"/></g>
+</defs>
+<rect width="400" height="800" fill="url(#ldsky)"/>
+<rect width="400" height="420" fill="url(#ldsun)"/>
+<g stroke="#fff" stroke-opacity=".16" stroke-width="22"><path d="M200 -20L40 300M200 -20L130 330M200 -20L270 330M200 -20L360 300"/></g>
+<g class="ldcl"><use href="#ldcloud" x="60" y="90"/><use href="#ldcloud" x="355" y="62" transform="translate(0 0) scale(1.1)"/></g>
+<g class="ldcl b"><use href="#ldcloud" x="30" y="255" transform="scale(1)"/><use href="#ldcloud" x="372" y="285"/></g>
+<path d="M0 410Q70 350 150 395T300 380T400 372V470H0Z" fill="#6bd05c"/>
+<path d="M0 430Q90 392 190 428T400 410V480H0Z" fill="#47b83e"/>
+<use href="#ldtree" x="46" y="368" transform="scale(1)"/><use href="#ldtree" x="104" y="392" transform="translate(104 392) scale(.6) translate(-104 -392)"/>
+<use href="#ldtree" x="350" y="352"/><use href="#ldtree" x="305" y="388" transform="translate(305 388) scale(.65) translate(-305 -388)"/>
+<g transform="translate(322 380)"><path d="M-40 50V8H40V50Z" fill="#e9c48c" stroke="#6a3a10" stroke-width="2.5"/><path d="M-48 12L0 -20L48 12Z" fill="#d9432b" stroke="#6a3a10" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="-16" width="9" height="14" fill="#b9735a" stroke="#6a3a10" stroke-width="2"/><rect x="-9" y="26" width="16" height="24" rx="2" fill="#7a4a22" stroke="#4a2810" stroke-width="2"/><rect x="-32" y="20" width="14" height="13" fill="#bfe8ff" stroke="#4a2810" stroke-width="2"/><rect x="16" y="20" width="14" height="13" fill="#bfe8ff" stroke="#4a2810" stroke-width="2"/></g>
+<path d="M258 448h50M262 438v14M280 438v14M298 438v14M258 444h50" stroke="#b8793a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M0 452Q60 440 130 452T270 450T400 448V800H0Z" fill="url(#ldwat)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><ellipse cx="200" cy="470" rx="120" ry="12"/><ellipse cx="200" cy="470" rx="80" ry="8"/><path d="M40 600Q70 594 100 600M300 640Q330 634 360 640M150 700Q190 694 230 700"/></g>
+<use href="#ldrock" x="-8" y="426" transform="translate(-8 426) scale(.9) translate(8 -426)"/>
+<use href="#ldrock" x="318" y="446" transform="translate(318 446) scale(.55) translate(-318 -446)"/>
+<use href="#ldlily" x="52" y="506"/><use href="#ldlotus" x="48" y="500"/>
+<use href="#ldlily" x="356" y="484"/><use href="#ldlily" x="380" y="522" transform="translate(380 522) scale(.8) translate(-380 -522)"/><use href="#ldlotus" x="350" y="478"/>
+<g fill="#0a3f8c" fill-opacity=".28"><use href="#ldfish" x="120" y="738" transform="translate(120 738) scale(.9) translate(-120 -738)"/><use href="#ldfish" x="278" y="745" transform="translate(278 745) scale(-.8 .8) translate(-278 -745)"/><use href="#ldfish" x="360" y="690" transform="translate(360 690) scale(.6) translate(-360 -690)"/></g>
+<use href="#ldweed" x="22" y="800" transform="translate(22 800) scale(1.5) translate(-22 -800)"/><use href="#ldweed" x="80" y="800"/><use href="#ldweed" x="372" y="800" transform="translate(372 800) scale(1.5) translate(-372 -800)"/><use href="#ldweed" x="330" y="800"/>
+<use href="#ldrock" x="26" y="766" transform="translate(26 766) scale(1.2) translate(-26 -766)"/><use href="#ldrock" x="300" y="770" transform="translate(300 770) scale(1) translate(-300 -770)"/>
+</svg><i class="ldbu" style="left:16%;bottom:-8cqw;width:8cqw;height:8cqw;animation-delay:-1s"></i><i class="ldbu" style="left:84%;bottom:-8cqw;width:10cqw;height:10cqw;animation-delay:-3.5s"></i><i class="ldbu" style="left:8%;bottom:-8cqw;width:5cqw;height:5cqw;animation-delay:-5s"></i><i class="ldbu" style="left:92%;bottom:-8cqw;width:6cqw;height:6cqw;animation-delay:-2s"></i><i class="ldbu" style="left:60%;bottom:-8cqw;width:4cqw;height:4cqw;animation-delay:-4.5s"></i><div class="ldov"><div class="ldlg"><svg class="ldcr" viewBox="0 0 80 60" aria-hidden="true"><path d="M8 54L4 16l20 16 16-26 16 26 20-16-4 38z" fill="#ffd24d" stroke="#b36a00" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 54h64v6H8z" fill="#f0a30a" stroke="#b36a00" stroke-width="3"/><circle cx="4" cy="14" r="4.5" fill="#ffd24d" stroke="#b36a00" stroke-width="2.5"/><circle cx="76" cy="14" r="4.5" fill="#ffd24d" stroke="#b36a00" stroke-width="2.5"/><circle cx="40" cy="8" r="4.5" fill="#ffd24d" stroke="#b36a00" stroke-width="2.5"/><circle cx="40" cy="42" r="5" fill="#e8302c" stroke="#8a1010" stroke-width="2"/></svg><span class="ldlv a"><svg viewBox="0 0 60 60"><path d="M4 52C4 24 22 6 56 6c0 28-18 46-52 46z" fill="#4cc23a" stroke="#1f6a14" stroke-width="3" stroke-linejoin="round"/><path d="M8 50C20 34 34 22 52 10" fill="none" stroke="#c9f5a8" stroke-width="3" stroke-linecap="round"/></svg></span><span class="ldlv b"><svg viewBox="0 0 60 60"><path d="M4 52C4 24 22 6 56 6c0 28-18 46-52 46z" fill="#4cc23a" stroke="#1f6a14" stroke-width="3" stroke-linejoin="round"/><path d="M8 50C20 34 34 22 52 10" fill="none" stroke="#c9f5a8" stroke-width="3" stroke-linecap="round"/></svg></span><span class="ldlv c"><svg viewBox="0 0 60 60"><path d="M4 52C4 24 22 6 56 6c0 28-18 46-52 46z" fill="#4cc23a" stroke="#1f6a14" stroke-width="3" stroke-linejoin="round"/><path d="M8 50C20 34 34 22 52 10" fill="none" stroke="#c9f5a8" stroke-width="3" stroke-linecap="round"/></svg></span><span class="ldlv d"><svg viewBox="0 0 60 60"><path d="M4 52C4 24 22 6 56 6c0 28-18 46-52 46z" fill="#4cc23a" stroke="#1f6a14" stroke-width="3" stroke-linejoin="round"/><path d="M8 50C20 34 34 22 52 10" fill="none" stroke="#c9f5a8" stroke-width="3" stroke-linecap="round"/></svg></span><div class="ldpk"><b class="ldt1">Pond</b><b class="ldt2">Master</b><div class="ldrb">Grow • Earn • Enjoy</div></div></div><div class="ldfw"><img class="ldfish" alt="" src="ui-i_fish.png"><svg class="ldspl" viewBox="0 0 240 110" aria-hidden="true"><ellipse cx="120" cy="86" rx="108" ry="18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><ellipse cx="120" cy="86" rx="76" ry="12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><g fill="#eaf9ff" stroke="#7fd0f5" stroke-width="2.5" stroke-linejoin="round"><path d="M120 86C96 78 82 58 70 30C90 44 100 54 112 52C108 34 114 20 120 8C126 20 132 34 128 52C140 54 150 44 170 30C158 58 144 78 120 86Z"/><path d="M88 84C70 80 60 66 52 48C66 58 74 64 84 64C84 72 86 78 88 84ZM152 84C170 80 180 66 188 48C174 58 166 64 156 64C156 72 154 78 152 84Z"/></g><g fill="#eaf9ff"><circle cx="58" cy="36" r="5"/><circle cx="184" cy="34" r="5"/><circle cx="40" cy="58" r="3.5"/><circle cx="204" cy="56" r="3.5"/><circle cx="100" cy="14" r="3.5"/><circle cx="142" cy="12" r="3"/></g></svg></div><div class="ldpb"><div class="ldpf"></div><div class="ldpn">6%</div></div><div class="ldls">Loading…</div><div class="ldlw"><i></i><b>Waking up the pond, please wait…</b><i></i></div><div class="ldtp"><svg viewBox="0 0 44 54" aria-hidden="true"><g stroke="#e8a200" stroke-width="2.6" stroke-linecap="round"><path d="M22 2v5M5 10l4 3M39 10l-4 3M2 26h5M42 26h-5"/></g><path d="M22 10c-9 0-14 6-14 13 0 5 3 8 5 11 1 2 1 4 1 6h16c0-2 0-4 1-6 2-3 5-6 5-11 0-7-5-13-14-13z" fill="#ffd93a" stroke="#d98f00" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 19c1-3 4-5 7-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="14" y="42" width="16" height="4" rx="2" fill="#9aa7b4" stroke="#5d7186" stroke-width="2"/><rect x="17" y="46" width="10" height="4" rx="2" fill="#7d8c9a" stroke="#5d7186" stroke-width="2"/></svg><b>Tip: Feed your fish regularly to earn more $POND!</b></div></div></div></div><div id="bar"></div></div>
+<script>
+// Loading screen: progress % + small rotating game tips (own tiny script so it works before the game code is ready)
+(function () {
+  var TIPS = {
+    en: ['Feed your fish regularly to earn more $POND!', 'Each fish eats for 10 minutes, then you get the reward.', 'Fed fish stay happy for 3 hours and give more $POND.', 'Tap Collect after your fish finish eating.', 'Better feed gives a bigger $POND reward.', 'You can own up to 2 of each fish type.', 'Claim your daily login gold every day!', 'Invite friends: gold and a free Clownfish for each one.', 'You also earn 5% of the gold your friends buy.', 'Finish tasks to earn extra gold.', 'Keep an eye on the hungry counter in your pond.', 'Hungry fish are sad fish. Feed them on time!'],
+    bn: ['নিয়মিত মাছকে খাওয়ান, বেশি $POND আয় করুন!', 'প্রতিটি মাছ ১০ মিনিট ধরে খায়, তারপর রিওয়ার্ড পাবেন।', 'খাওয়ানো মাছ ৩ ঘণ্টা খুশি থাকে ও বেশি $POND দেয়।', 'মাছের খাওয়া শেষ হলে Collect চাপুন।', 'ভালো খাবারে $POND বেশি পাওয়া যায়।', 'প্রতি ধরনের মাছ সর্বোচ্চ ২টি রাখা যায়।', 'রোজ দৈনিক লগইন গোল্ড নিন!', 'বন্ধুকে ডাকুন: প্রতিজনে গোল্ড ও ফ্রি ক্লাউনফিশ।', 'বন্ধুরা গোল্ড কিনলে তার ৫% আপনিও পাবেন।', 'টাস্ক শেষ করে বাড়তি গোল্ড নিন।', 'পুকুরের ক্ষুধার্ত সংখ্যাটা খেয়াল রাখুন।', 'ক্ষুধার্ত মাছ মন খারাপ করে। সময়মতো খাওয়ান!'],
+    hi: ['मछलियों को नियमित खिलाएँ, ज़्यादा $POND कमाएँ!', 'हर मछली 30 मिनट में एक बार खा सकती है।', 'खिलाई मछली 3 घंटे खुश रहती है और ज़्यादा $POND देती है।', 'मछली के खाने के बाद Collect दबाएँ।', 'बेहतर खाने से ज़्यादा $POND मिलता है।', 'हर तरह की ज़्यादा से ज़्यादा 2 मछली रख सकते हैं।', 'रोज़ डेली लॉगिन गोल्ड लें!', 'दोस्त बुलाएँ: हर एक पर गोल्ड और फ्री क्लाउनफिश।', 'दोस्त गोल्ड ख़रीदें तो उसका 5% आपको भी मिलेगा।', 'टास्क पूरे करें और एक्स्ट्रा गोल्ड पाएँ।', 'तालाब में भूखी मछलियों की गिनती पर नज़र रखें।', 'भूखी मछली उदास रहती है। समय पर खिलाएँ!'],
+    ru: ['Кормите рыбок регулярно и зарабатывайте больше $POND!', 'Каждая рыбка ест раз в 30 минут.', 'Накормленная рыбка счастлива 3 часа и даёт больше $POND.', 'Нажмите Collect, когда рыбки поедят.', 'Лучший корм даёт больше $POND.', 'Рыб каждого вида можно иметь до 2.', 'Забирайте ежедневное золото за вход!', 'Приглашайте друзей: золото и рыба-клоун за каждого.', 'Вы также получаете 5% золота, что покупают друзья.', 'Выполняйте задания и получайте больше золота.', 'Следите за счётчиком голодных рыб в пруду.', 'Голодная рыбка грустит. Кормите вовремя!']
+  };
+  var TX = { en: ['Loading…', 'Waking up the pond, please wait…', 'Tip: '], bn: ['লোড হচ্ছে…', 'পুকুর জাগানো হচ্ছে, একটু অপেক্ষা করুন…', 'টিপ: '], hi: ['लोड हो रहा है…', 'तालाब जगाया जा रहा है, कृपया रुकें…', 'टिप: '], ru: ['Загрузка…', 'Будим пруд, пожалуйста, подождите…', 'Совет: '] };
+  function lang() {
+    var s = ''; try { s = localStorage.getItem('pm_lang') || ''; } catch (e) { /* blocked */ }
+    if (TIPS[s]) return s;
+    var tg = window.Telegram && window.Telegram.WebApp, u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+    var c = String((u && u.language_code) || navigator.language || 'en').slice(0, 2).toLowerCase();
+    return TIPS[c] ? c : 'en';
+  }
+  var L = lang(), list = TIPS[L], n = Math.floor(Math.random() * list.length), t0 = 0;
+  function tipText(i) { return TX[L][2] + list[i % list.length]; }
+  function tick() {
+    var el = document.querySelector('.load.ld'); if (!el) { t0 = 0; return; }
+    if (!el._ok) {
+      el._ok = 1; t0 = Date.now();
+      var tx = el.querySelector('.ldls'), sb = el.querySelector('.ldlw b'), tp = el.querySelector('.ldtp b');
+      if (tx) tx.textContent = TX[L][0];
+      if (sb) sb.textContent = TX[L][1];
+      if (tp) tp.textContent = tipText(n);
+    }
+    if (!el._f && typeof S !== 'undefined' && S.ch) { var fi2 = el.querySelector('.ldfish'); if (fi2) { fi2.src = S.ch; el._f = 1; } } // sharp clownfish picture (images.js loads after this script)
+    var p = Math.min(96, 6 + 90 * (1 - Math.exp(-(Date.now() - (t0 || Date.now())) / 5000)));
+    var pf = el.querySelector('.ldpf'), pn = el.querySelector('.ldpn');
+    if (pf) pf.style.width = p.toFixed(1) + '%';
+    if (pn) pn.textContent = Math.floor(p) + '%';
+  }
+  function nextTip() {
+    var tp = document.querySelector('.load.ld .ldtp b'); if (!tp) return;
+    tp.classList.add('out');
+    setTimeout(function () { n++; tp.textContent = tipText(n); tp.classList.remove('out'); }, 260);
+  }
+  tick(); setInterval(tick, 150); setInterval(nextTip, 3800);
+})();
+</script>
+<script src="site-config.js"></script>
+<script src="images.js"></script>
+<script src="i18n.js"></script>
+<script src="sound.js"></script>
+<script src="pond.js"></script>
+<script src="water.js"></script>
+<script src="api-client.js"></script>
+<script src="ads.js"></script>
+<script src="game.js"></script>
+</body></html>
