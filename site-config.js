@@ -3,5 +3,12 @@
 window.PM_CONFIG = {
   API_BASE: 'https://api.pondmaster.click', // address of your server (Render) - no slash at the end
   BOT: 'Pond_master_bot',                    // bot username (without @)
-  APP: 'Play'                                // mini app short name from BotFather
+  APP: 'Play',                               // mini app short name from BotFather
+  SUPPORT: 'https://t.me/Zero_team_Q_A',     // Support channel (Profile > Support)
+  LINKS: {                                   // channels shown at the bottom of the Profile page
+    support: 'https://t.me/Zero_team_Q_A',
+    payout: 'https://t.me/pond_master_payout',
+    promo: 'https://t.me/Zero_Team_reedem',
+    official: 'https://t.me/team_zeroo'
+  }
 };
