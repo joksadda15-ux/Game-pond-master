@@ -155,6 +155,50 @@
     m_nocoins: 'Не хватает монет', m_nothing: 'Пока нечего собирать', m_nopay: 'Новых платежей не найдено'
   };
 
+  // ---- Tasks page texts (added by the Tasks update). Only fills keys that are missing; missing words fall back to English. ----
+  var TKX = {
+    en: {
+      c_daily: 'Daily', c_excl: 'Exclusive', c_part: 'Partner', c_earn: 'Earn', addtask: 'Add Task', addsoon: 'Add Task is coming soon',
+      tk_wait: 'Wait {n}s', tk_load: 'Loading tasks…', tk_none: 'No tasks here yet. Check back soon!', tk_join: 'Join', tk_check: 'Check', tk_mine: 'Yours',
+      part_t: 'Sponsor tasks', part_sub: 'Finish sponsor tasks and earn {a}–{b} coins each', part_used: '{u}/{l} today', part_open: 'Open', part_start: 'Show tasks',
+      part_ru: 'Sponsor tasks work best with the Russian language.', part_ruBtn: 'Switch Telegram to Russian',
+      part_none: 'No sponsor tasks right now', part_limit: 'Daily sponsor limit reached', part_unavail: 'Not available right now', part_early: 'Open the tasks first, then tap Check', part_notdone: 'Not finished yet',
+      earn_sub: 'Visit sites, watch videos and earn coins', earn_ads: 'Watch ads', earn_ads2: 'Get free feed',
+      rcom: 'You also get {p}% of the coins your friends buy',
+      tktitle: 'Tasks', mk: 'Create Task', mksub: 'Get users for your channel or link',
+      cr_title: 'Create Task', cr_sub: 'Get real users for your channel or link', cr_back: 'Back', cr_name: 'Task name', cr_type: 'Task type', cr_link: 'Link', cr_chan: 'Channel',
+      cr_url: 'https://...', cr_chinp: '@mychannel', cr_bot: 'Add the bot as ADMIN of your channel first, then verify.', cr_botok: 'Bot verified ✓', cr_verify: 'Verify bot',
+      cr_pack: 'Choose a package', cr_users: '{n} users', cr_ton: '{n} TON', cr_each: 'Every user who finishes gets {n} coins', cr_go: 'Create task',
+      cr_pay: 'Amount to pay', cr_addr: 'Send to this address', cr_memo: 'Comment (required!)', cr_warn: 'Send the exact amount with the exact comment, or we cannot find your payment.',
+      cr_wallet: 'Open wallet', cr_paid: "I've paid – check", cr_cancel: 'Cancel order', cr_my: 'My tasks', cr_prog: '{a} / {b} done', cr_ended: 'ended',
+      cr_none: 'You have no tasks yet', cr_fill: 'Please fill in every field', cr_notyet: 'Payment not found yet. Try again in a minute.', cr_ok: 'Task created! 🎉'
+    },
+    bn: {
+      c_daily: 'দৈনিক', c_excl: 'এক্সক্লুসিভ', c_part: 'পার্টনার', c_earn: 'আয়', addtask: 'টাস্ক যোগ', addsoon: 'টাস্ক যোগ করা শীঘ্রই আসছে',
+      tk_wait: 'অপেক্ষা {n}s', tk_load: 'টাস্ক লোড হচ্ছে…', tk_none: 'এখনো কোনো টাস্ক নেই', tk_join: 'জয়েন', tk_check: 'চেক', tk_mine: 'আপনার',
+      part_t: 'স্পনসর টাস্ক', part_sub: 'স্পনসর টাস্ক শেষ করে প্রতিটিতে {a}–{b} কয়েন নিন', part_used: 'আজ {u}/{l}', part_open: 'খুলুন', part_start: 'টাস্ক দেখান',
+      part_ru: 'স্পনসর টাস্ক রুশ ভাষায় ভালো কাজ করে।', part_ruBtn: 'টেলিগ্রাম রুশ করুন',
+      part_none: 'এখন কোনো স্পনসর টাস্ক নেই', part_limit: 'আজকের স্পনসর সীমা শেষ', part_unavail: 'এখন পাওয়া যাচ্ছে না', part_early: 'আগে টাস্ক খুলুন, তারপর চেক চাপুন', part_notdone: 'এখনো শেষ হয়নি',
+      earn_sub: 'সাইট দেখুন, ভিডিও দেখুন ও কয়েন আয় করুন', earn_ads: 'বিজ্ঞাপন দেখুন', earn_ads2: 'ফ্রি খাবার নিন'
+    },
+    hi: {
+      c_daily: 'रोज़', c_excl: 'एक्सक्लूसिव', c_part: 'पार्टनर', c_earn: 'कमाई', addtask: 'टास्क जोड़ें', addsoon: 'टास्क जोड़ना जल्द आ रहा है',
+      tk_wait: 'रुकें {n}s', tk_load: 'टास्क लोड हो रहे हैं…', tk_none: 'अभी कोई टास्क नहीं', tk_join: 'जुड़ें', tk_check: 'जाँचें', tk_mine: 'आपका',
+      part_t: 'स्पॉन्सर टास्क', part_sub: 'स्पॉन्सर टास्क पूरे करें, हर एक पर {a}–{b} कॉइन पाएँ', part_used: 'आज {u}/{l}', part_open: 'खोलें', part_start: 'टास्क दिखाएँ',
+      part_none: 'अभी कोई स्पॉन्सर टास्क नहीं', part_limit: 'आज की स्पॉन्सर सीमा पूरी', part_unavail: 'अभी उपलब्ध नहीं', part_early: 'पहले टास्क खोलें, फिर जाँचें दबाएँ', part_notdone: 'अभी पूरा नहीं हुआ',
+      earn_sub: 'साइट देखें, वीडियो देखें और कॉइन कमाएँ', earn_ads: 'विज्ञापन देखें', earn_ads2: 'मुफ़्त खाना पाएँ'
+    },
+    ru: {
+      c_daily: 'Ежедневные', c_excl: 'Эксклюзив', c_part: 'Партнёры', c_earn: 'Заработок', addtask: 'Добавить', addsoon: 'Добавление заданий скоро появится',
+      tk_wait: 'Ждите {n}с', tk_load: 'Загрузка заданий…', tk_none: 'Заданий пока нет', tk_join: 'Вступить', tk_check: 'Проверить', tk_mine: 'Ваше',
+      part_t: 'Задания спонсоров', part_sub: 'Выполняйте задания спонсоров: {a}–{b} монет за каждое', part_used: 'Сегодня {u}/{l}', part_open: 'Открыть', part_start: 'Показать задания',
+      part_none: 'Сейчас нет заданий спонсоров', part_limit: 'Дневной лимит достигнут', part_unavail: 'Сейчас недоступно', part_early: 'Сначала откройте задания, потом нажмите «Проверить»', part_notdone: 'Ещё не выполнено',
+      earn_sub: 'Заходите на сайты, смотрите видео и получайте монеты', earn_ads: 'Смотреть рекламу', earn_ads2: 'Бесплатный корм'
+    }
+  };
+  L.en.rew = '+{n} Coins';
+  Object.keys(TKX).forEach(function (c) { Object.keys(TKX[c]).forEach(function (k) { if (!(k in L[c])) L[c][k] = TKX[c][k]; }); });
+
   var lang = 'en';
   function detect() {
     var saved = '';

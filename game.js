@@ -7,6 +7,72 @@
 
   // Profile page styles live here so the page looks right even if style.css is old or cached
   (function () { var s = document.createElement('style'); s.id = 'pr-css'; s.textContent = "\n.pg.pr{min-height:100%;background:\n radial-gradient(ellipse 60px 22px at 14% 6%,#fff 0 98%,transparent),radial-gradient(ellipse 80px 26px at 22% 8%,#fff 0 98%,transparent),\n radial-gradient(ellipse 70px 22px at 88% 5%,#fff 0 98%,transparent),radial-gradient(ellipse 90px 26px at 78% 9%,#fff 0 98%,transparent),\n linear-gradient(#7fd0ff 0,#9adcff 70px,#27b6d6 130px,#1ea0c8 60%,#1a8fbe 100%)}\n.pr .prh{position:relative;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 12px) 12px 6px;text-align:center}\n.pr .lf{position:absolute;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 6px);width:70px;height:80px;z-index:0}\n.pr .lf.l{left:4px}.pr .lf.r{right:4px;transform:scaleX(-1)}\n.pr .sign{position:relative;z-index:1;display:block;width:76%;margin:0 auto;padding:6px 10px 10px;border-radius:20px;border:3px solid #7a4514;background:repeating-linear-gradient(90deg,#0000 0,#0000 46px,#5a2e0a33 46px,#5a2e0a33 48px),linear-gradient(#f0a850,#d98a32 50%,#b86a1e);box-shadow:inset 0 3px 0 #ffd79a99,inset 0 -3px 0 #8a4a10aa,0 4px 0 #5a2e0a,0 8px 10px #0004}\n.pr .sign h1{margin:0;font:400 36px/1.05 var(--hf);color:#3fa8ff;-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #1b4a9c;letter-spacing:.5px}\n.pr .sign p{margin:0;font:400 19px/1.1 var(--hf);color:#ffd62e;-webkit-text-stroke:5px #6a3a12;paint-order:stroke fill}\n.pr .prb{padding:10px 12px 20px}\n.pr .cd.warn{margin-bottom:10px}\n.pr .pcard{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff,#eaf3fb);border:3px solid #cfe4f7;border-radius:26px;padding:12px 12px;margin-bottom:10px;box-shadow:0 3px 0 #1a6a9a44}\n.pr .pl{position:relative;flex:none;width:84px;height:84px}\n.pr .pav{width:84px;height:84px;border-radius:50%;border:4px solid #f3b81a;background:radial-gradient(#9fe7ff,#3a9fe0);display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:0 0 0 3px #ffe38a}\n.pr .pav span{font:400 40px var(--hf);color:#fff;text-shadow:0 2px 0 #0b4f9a}\n.pr .pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}\n.pr .pen{position:absolute;right:-2px;bottom:0;width:30px;height:30px;border-radius:50%;background:#2a86e8;border:3px solid #fff;display:grid;place-items:center;font-style:normal}\n.pr .pen svg{width:14px;height:14px}\n.pr .pm{flex:1;min-width:0;padding-right:8px;border-right:2px solid #c9d9ea;line-height:1.2}\n.pr .pn2{display:block;font:400 26px/1.1 var(--hf);color:#1b3fa0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.pr .vip{display:inline-flex;align-items:center;gap:4px;margin:3px 0 5px;background:linear-gradient(#4aa8ff,#2272d8);color:#fff;border-radius:999px;padding:2px 12px 2px 8px;font:800 14px Nunito}\n.pr .jn{display:flex;align-items:center;gap:6px;color:#1b3fa0;font:800 14px Nunito}\n.pr .jn svg{flex:none}\n.pr .pv{flex:none;width:88px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#1f8a2a;font:400 17px/1.05 var(--hf)}\n.pr .pv b{font-weight:400;margin-top:3px}\n.pr .bal{display:flex;gap:10px;margin-bottom:10px}\n.pr .bx{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border-radius:24px;padding:10px 8px;border:3px solid #fff;box-shadow:0 4px 0 #0003}\n.pr .bx>svg{flex:none;width:58px;height:58px}\n.pr .bx.gd{background:linear-gradient(#ffeb8a,#ffd24d 55%,#f7bd2a);border-color:#fff3b8}\n.pr .bx.pd{background:linear-gradient(#a8e4ff,#58bff5 55%,#2f9ae0);border-color:#d4f0ff}\n.pr .bx span{display:block;min-width:0;line-height:1.05;flex:1;text-align:center}\n.pr .bx small{display:block;font:400 18px var(--hf);color:#8a5a12}.pr .bx.pd small{color:#0f5a9a}\n.pr .bx b{display:block;font:400 40px/1 var(--hf);color:#4a2c08;overflow:hidden;text-overflow:ellipsis}.pr .bx.pd b{color:#0b2f6a}\n.pr .bx em{display:block;font:400 16px var(--hf);font-style:normal;color:#c26a0a}.pr .bx.pd em{color:#0f6ab8}\n.pr .acts{display:flex;gap:8px;margin-bottom:10px}\n.pr .ab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:2px;border:3px solid #fff;border-radius:22px;padding:8px 3px;font:400 17px var(--hf);color:#fff;text-shadow:0 2px 0 #0007,0 0 4px #0005;cursor:pointer;box-shadow:0 5px 0 #0004}\n.pr .ab:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}\n.pr .ab svg{width:30px;height:30px;flex:none}.pr .ab span{min-width:0;overflow:visible;white-space:nowrap}\n.pr .ab.pu{background:linear-gradient(#b184ff,#6a2fe0)}.pr .ab.gr{background:linear-gradient(#7ff040,#2fc01a)}.pr .ab.bl{background:linear-gradient(#59c3ff,#1e7fe0)}\n.pr .hbox{border-radius:24px;overflow:hidden;margin-bottom:10px;border:3px solid #2f9a2a;background:#fffaf0;box-shadow:0 4px 0 #0003}\n.pr .hhd{display:flex;align-items:center;gap:8px;background:linear-gradient(#37b52b,#1f8f1a);padding:6px 10px;color:#fff}\n.pr .hhd b{font:400 27px var(--hf);text-shadow:0 2px 0 #0a5a0a;flex:1}\n.pr .hhd button{border:0;background:linear-gradient(#4de03a,#22b81a);color:#fff;font:400 16px var(--hf);border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 2px 0 #0a5a0a;display:flex;align-items:center;gap:4px}\n.pr .hbd{padding:0 14px}\n.pr .hr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid #efe6cf}.pr .hr:last-child{border:0}\n.pr .hi{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal}.pr .hi svg{width:34px;height:34px}\n.pr .hi.hdp{background:#dff0ff}.pr .hi.hwd{background:#e2f7d4}\n.pr .ht{flex:1;min-width:0;line-height:1.2}.pr .ht b{display:block;font:800 19px Nunito;color:#1b3fa0}.pr .ht small{display:block;color:#7a8a99;font:800 14px Nunito;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.pr .hv{flex:none;text-align:right;line-height:1.2}.pr .hv b{display:block;font:400 20px var(--hf)}.pr .pos{color:#1f9a2a}.pr .neg{color:#e03030}\n.pr .bdg2{display:inline-block;margin-top:2px;border-radius:999px;padding:1px 10px;font:800 12px Nunito;color:#fff}\n.pr .bdg2.ok{background:#2fb83a}.pr .bdg2.no{background:#e04040}.pr .bdg2.wt{background:#f0a30a}\n.pr .hnone{text-align:center;color:#7a8a99;padding:18px 0;font:800 15px Nunito}\n.pr .menu{background:linear-gradient(#fff,#eef4fb);border:3px solid #cfe4f7;border-radius:24px;padding:2px 14px;box-shadow:0 4px 0 #0003}\n.pr .menu button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:2px solid #dfe8f2;padding:9px 0;cursor:pointer;font:400 22px var(--hf);color:#1b3fa0;text-align:left}\n.pr .menu button:last-child{border:0}.pr .menu button i{flex:none;width:40px;display:grid;place-items:center;font-style:normal}.pr .menu button span{flex:1}\n.pr .chs{margin-top:10px;background:linear-gradient(#fff,#eef4fb);border:3px solid #cfe4f7;border-radius:24px;padding:10px 12px 12px;box-shadow:0 4px 0 #0003}\n.pr .chs>b{display:block;font:400 22px var(--hf);color:#1b3fa0;margin:0 0 8px 2px}\n.pr .chb{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:18px;padding:9px 12px;margin-bottom:8px;cursor:pointer;color:#fff;font:400 19px var(--hf);text-align:left;text-shadow:0 2px 0 #0005;box-shadow:0 4px 0 #0003}\n.pr .chb:last-child{margin-bottom:0}.pr .chb:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}\n.pr .chb i{font-style:normal;font-size:26px;width:34px;text-align:center}.pr .chb span{flex:1}.pr .chb svg path{stroke:#fff}\n.pr .chb.k1{background:linear-gradient(#59c3ff,#1e7fe0)}.pr .chb.k2{background:linear-gradient(#7ff040,#2fc01a)}.pr .chb.k3{background:linear-gradient(#b184ff,#6a2fe0)}.pr .chb.k4{background:linear-gradient(#ffd45a,#f0a30a)}\n.note{color:var(--mute);font-size:14px}\n"; document.head.appendChild(s); })();
+
+  // Tasks page styles live here too (same idea as the Profile page above)
+  (function () {
+    var c = [
+      '.tkp{min-height:100%;position:relative;padding-bottom:20px;background:linear-gradient(#9adcff 0,#4fb6f6 170px,#2093e6 460px,#1573cb 100%)}',
+      '.tkh{position:relative;height:184px;overflow:hidden;background:radial-gradient(ellipse 60px 20px at 12% 22%,#fff 0 98%,transparent),radial-gradient(ellipse 80px 24px at 24% 30%,#fff 0 98%,transparent),radial-gradient(ellipse 70px 20px at 88% 16%,#fff 0 98%,transparent),radial-gradient(ellipse 90px 24px at 76% 26%,#fff 0 98%,transparent)}',
+      '.tkh::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-34px;height:78px;border-radius:50%;background:radial-gradient(#7fdc55,#3f9a27 70%);box-shadow:0 -4px 0 #a6ee7a}',
+      '.tfish{position:absolute;left:0;top:44px;width:24%;z-index:2;animation:tfl 2.8s ease-in-out infinite alternate}',
+      '.tfish img{width:100%;display:block;filter:drop-shadow(0 4px 2px #0a4a8a55)}',
+      '.tspl{position:absolute;left:8%;right:8%;bottom:-10px;height:16px;border-radius:50%;background:radial-gradient(#fff,#a6e4ff 60%,transparent 70%);opacity:.9}',
+      '@keyframes tfl{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}',
+      '.tsign{position:absolute;left:53%;top:14px;width:54%;transform:translateX(-50%);text-align:center;z-index:3}',
+      '.tsign em{position:absolute;left:14%;top:-20px;font-style:normal;font-size:28px;transform:rotate(-14deg);filter:drop-shadow(0 2px 0 #7a4a00)}',
+      '.tpl{background:repeating-linear-gradient(0deg,#0000 0,#0000 22px,#7a4a2288 22px,#7a4a2288 24px),linear-gradient(#cf9553,#a46b35 60%,#8e5a2a);border:3px solid #5a3412;border-radius:16px;padding:6px 6px 3px;box-shadow:0 4px 0 #3d220b,inset 0 2px 0 #e9bb82}',
+      '.tpl h1{margin:0;font:400 31px/.9 var(--hf);color:#fff;-webkit-text-stroke:6px #1b4a9c;paint-order:stroke fill}',
+      '.tpl h1 span{display:block}.tpl h1 .y{font-size:40px;color:#ffd62e;-webkit-text-stroke:6px #8a4300}',
+      '.trib{margin:-3px 4px 0;padding:4px 6px;border-radius:14px;background:linear-gradient(#b87b45,#7d4724);border:2px solid #4b2a0f;color:#fff6dc;font:800 11.5px/1.15 Nunito,sans-serif;text-shadow:0 1px 0 #3a1f08,0 0 3px #3a1f08;box-shadow:0 3px 0 #3d220b}',
+      '.thouse{position:absolute;right:2%;top:58px;font-size:56px;line-height:1;z-index:2;filter:drop-shadow(0 4px 2px #0a4a8a44)}',
+      '.ttree{position:absolute;right:-6px;top:22px;font-size:52px;line-height:1;z-index:1}',
+      '.tkb{position:relative;z-index:4;padding:0 10px}',
+      '.tkt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:-4px}',
+      '.tt{position:relative;border:2px solid #fff;border-radius:18px;padding:7px 1px 6px;background:linear-gradient(#f6fbff,#cde6fa);box-shadow:0 3px 0 #1a6fb8aa;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 11.5px Nunito,sans-serif;color:#1a3f7a;cursor:pointer;min-width:0}',
+      '.tt i{font-style:normal;font-size:28px;line-height:1.15}.tt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.tt.on{background:linear-gradient(#63c0ff,#1d7fdc);color:#fff;border-color:#ffc21a;box-shadow:0 0 0 2px #ffe27a,0 3px 0 #0b4f94;text-shadow:0 1px 0 #0b3f7a}',
+      '.tt.on::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#ffc21a;border-bottom:0}',
+      '.tt.add{background:linear-gradient(#e3ffc4,#93e25c);color:#1d5a0c;border-color:#fff}',
+      '.tt.add i{width:31px;height:31px;margin:1px 0;border-radius:50%;background:linear-gradient(#66dc43,#1f9a14);color:#fff;font:400 25px/31px var(--hf);box-shadow:0 2px 0 #167a0c}',
+      '.tkl{margin-top:16px}',
+      '.tfoot{position:relative;height:74px;margin-top:4px;overflow:hidden}',
+      '.tfoot .lp{position:absolute;border-radius:50%;background:radial-gradient(#7fe05a,#3fa326);box-shadow:0 2px 0 #1f7a1a,inset 0 2px 0 #b6f58f}',
+      '.tfoot .l1{left:30%;top:22px;width:62px;height:24px}.tfoot .l2{left:60%;top:40px;width:46px;height:18px}',
+      '.tfoot .lt{position:absolute;left:3%;bottom:2px;font-size:44px;line-height:1;filter:drop-shadow(0 3px 0 #0a4a8a44)}',
+      '.tfoot .fe{position:absolute;right:0;bottom:0;width:76px;height:44px;background:linear-gradient(90deg,#0000 0 6px,#b37a40 6px 16px,#0000 16px 30px,#b37a40 30px 40px,#0000 40px 54px,#b37a40 54px 64px,#0000 64px),linear-gradient(#0000 0 12px,#c98b4c 12px 20px,#0000 20px 28px,#c98b4c 28px 36px,#0000 36px);border-radius:6px;opacity:.95}',
+      '.tr{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 10px;margin-bottom:11px;border-radius:26px;background:linear-gradient(#fcfeff,#e2eefb);border:3px solid #c9e2f8;box-shadow:0 4px 0 #0d5fae88,inset 0 0 0 2px #fff;color:#14336e}',
+      '.tic{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#f7fcff,#cfe6fa);box-shadow:inset 0 0 0 2px #fff}',
+      '.tic img{width:46px;display:block}.tic svg{width:52px;height:52px;display:block}.tic.e{font-size:31px;line-height:1}',
+      '.ttx{flex:1;min-width:0}.ttx b{display:block;font:800 17px/1.15 Nunito,sans-serif;color:#14336e;overflow-wrap:anywhere}',
+      '.ttx small{display:block;margin-top:3px;font:800 13px Nunito,sans-serif;color:#5a7aa5}',
+      '.rw{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 12px 2px 4px;border-radius:999px;background:#fff0ae;border:2px solid #fbe08a;color:#8a5208;font:800 15px/1.2 Nunito,sans-serif}.rw img{width:24px;height:24px}',
+      '.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#d5e8b6;color:#2d6b14;font:800 11px Nunito,sans-serif;vertical-align:middle}',
+      '.gb{flex:none;min-width:92px;height:52px;padding:0 12px;border-radius:20px;border:2px solid #d6ffbd;background:linear-gradient(#a2f26e,#38bb1e 55%,#27a312);box-shadow:0 4px 0 #1b7a0d,inset 0 2px 0 #ffffff77;color:#fff;font:400 25px var(--hf);text-shadow:0 2px 0 #1b6a0e;-webkit-text-stroke:.6px #1b6a0e;display:flex;align-items:center;justify-content:center;gap:1px;cursor:pointer}',
+      '.gb:active{transform:translateY(3px);box-shadow:0 1px 0 #1b7a0d}.gb svg{width:20px;height:20px;flex:none}',
+      '.gb.y{border-color:#fff0b0;background:linear-gradient(#ffe27a,#f5a817 60%,#ea930b);box-shadow:0 4px 0 #b06f00,inset 0 2px 0 #fff8;text-shadow:0 2px 0 #b06f00;-webkit-text-stroke:.6px #b06f00;font-size:21px}',
+      '.gb.c{border-color:#fff;background:linear-gradient(#eef6ff,#bcd8f2);box-shadow:0 4px 0 #8fb2d4;color:#2a5a8a;font:800 15px Nunito,sans-serif;text-shadow:none;-webkit-text-stroke:0}',
+      '.gb.dn{border-color:#f4f6f8;background:linear-gradient(#e9edf1,#c1c9d1);box-shadow:0 4px 0 #99a4af;color:#566472;font:800 16px Nunito,sans-serif;text-shadow:none;-webkit-text-stroke:0;gap:6px;cursor:default}',
+      '.gb.dn:active{transform:none;box-shadow:0 4px 0 #99a4af}.gb.dn svg{width:26px;height:26px}',
+      '.tlg{margin-bottom:11px;padding:10px 12px 12px;border-radius:26px;background:linear-gradient(#fcfeff,#e2eefb);border:3px solid #c9e2f8;box-shadow:0 4px 0 #0d5fae88,inset 0 0 0 2px #fff;color:#14336e}',
+      '.tlg .tl1{display:flex;align-items:center;gap:10px}.tlg .tl1 .ttx b{font-size:19px}',
+      '.tdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}',
+      '.td{text-align:center;border-radius:12px;background:#e6f1fc;border:2px solid #cfe5f9;color:#41618c;font:800 10px Nunito,sans-serif;padding:4px 0}.td b{display:block;margin-top:1px;font:800 14px Nunito,sans-serif}',
+      '.td.on{background:#4cc22e;color:#fff;border-color:#2f9a1a}.td.l{background:#fff0ae;border-color:#f3c75a;color:#8a5208}',
+      '.tmsg{margin-bottom:11px;padding:14px;border-radius:22px;text-align:center;color:#fff;font:800 15px Nunito,sans-serif;background:#ffffff33;border:2px solid #ffffff55;text-shadow:0 1px 2px #0b3f7a99}',
+      '.tcard{margin-bottom:11px;padding:12px;border-radius:26px;background:linear-gradient(#fcfeff,#e2eefb);border:3px solid #c9e2f8;box-shadow:0 4px 0 #0d5fae88,inset 0 0 0 2px #fff;color:#14336e}',
+      '.tkl>.note{color:#fff;text-shadow:0 1px 2px #0b3f7a99;text-align:center;margin:0 4px 11px}',
+      '.tcard .bt.c{background:linear-gradient(#eef6ff,#bcd8f2);color:#2a5a8a;box-shadow:0 4px 0 #8fb2d4}',
+      '.note{font-size:13px;color:var(--mute);margin:4px 2px 8px;font-weight:700}',
+      '.tcard .note{color:#5a7aa5}.tcard .ofr{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #cfe5f9}.tcard .ofr:last-of-type{border:0}',
+      '.bt.w{min-width:84px}.tx{flex:1;min-width:0}.tx b{display:block}.tx small{display:block;color:var(--gold);font-size:14px}',
+      '.lab{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}',
+      '.pk{display:flex;justify-content:space-between;width:100%;border:2px solid var(--cardb);background:#fff9;border-radius:14px;padding:10px 12px;margin-bottom:6px;font:800 15px Nunito,sans-serif;color:var(--ink);cursor:pointer}.pk.on{border-color:var(--g2);background:#d8efc0}',
+      '.cp{display:flex;gap:8px;align-items:center;background:#fff8;border:2px solid var(--cardb);border-radius:14px;padding:6px 6px 6px 10px}.cp span{flex:1;word-break:break-all;font-size:14px}',
+      '.prog{height:8px;border-radius:8px;background:#0001;margin-top:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--g2)}',
+      '@media (prefers-reduced-motion:reduce){.tfish{animation:none}}'
+    ].join('\n');
+    var el = document.createElement('style'); el.id = 'tk-css'; el.textContent = c; document.head.appendChild(el);
+  })();
   var CFG0 = window.PM_CONFIG || {};
   var TG = window.Telegram && window.Telegram.WebApp;
   var t = I18N.t;
@@ -214,7 +280,11 @@
       if (left > 0) return G.toast(t('tk_wait', { n: left }));
       claimTask(x, { t: p.t, sig: p.sig });
     },
-    tkopen: function () { G.tsub = 'create'; draw(true); loadMine(); },
+    // "Add Task" button. Placeholder for now: set ADD_TASK: true in site-config.js to open the Create Task (TON payment) page.
+    tkopen: function () {
+      if (!CFG0.ADD_TASK) return G.toast(t('addsoon'));
+      G.tsub = 'create'; draw(true); loadMine();
+    },
     tkback: function () { saveForm(); G.tsub = ''; draw(true); loadTasks(G.tcat); },
     tkvt: function (b) { saveForm(); G.cf.vt = b.dataset.id; draw(true); },
     tkpack: function (b) { saveForm(); G.cf.pkg = Number(b.dataset.id); draw(true); },
@@ -354,7 +424,18 @@
     task: function (b) {
       var id = b.dataset.id;
       if (st.done[id]) return;
-      if (taskReady(id) || id === 'news') act('task', { id: id }, function () { Snd.play('coin'); });
+      if (id === 'news') { // open the channel, wait a few seconds, then claim
+        var p = G.tpend.news;
+        if (!p) {
+          G.tpend.news = { at: Date.now(), wait: 5 };
+          openLink(newsLink());
+          return draw(true);
+        }
+        var left = Math.ceil((p.at + p.wait * 1000 - Date.now()) / 1000);
+        if (left > 0) return G.toast(t('tk_wait', { n: left }));
+        return act('task', { id: id }, function () { delete G.tpend.news; Snd.play('coin'); });
+      }
+      if (taskReady(id)) act('task', { id: id }, function () { Snd.play('coin'); });
       else G.go({ dataset: { id: id === 'feed' ? 'pond' : id === 'three' ? 'fish' : 'friends' } });
     },
     promo: function () {
@@ -508,7 +589,7 @@
 
   // ================= TASKS PAGE =================
   // Create Task button on top, then 4 categories: Daily / Exclusive / Partner / Earn.
-  var CAT_ICON = { daily: '📅', exclusive: '⭐', partner: '🤝', earn: '💰' };
+  var CAT_ICON = { daily: '📅', exclusive: '💎', partner: '🤝', earn: '💰' };
   var CAT_KEY = { daily: 'c_daily', exclusive: 'c_excl', partner: 'c_part', earn: 'c_earn' };
   var CATS = ['daily', 'exclusive', 'partner', 'earn'];
 
@@ -564,42 +645,77 @@
     return null;
   }
 
+  // ---------- new Tasks page look ----------
+  var SVG_TG = '<svg viewBox="0 0 64 64"><defs><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset="1" stop-color="#1b86e0"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#tgg)" stroke="#fff" stroke-width="3"/><path d="M15 31.5l30-11.7c1.4-.5 2.6.3 2.1 2.4l-5.1 24c-.4 1.7-1.4 2.1-2.8 1.3l-7.7-5.7-3.7 3.6c-.4.4-.8.8-1.6.8l.6-7.9 14.3-12.9c.6-.6-.1-.9-1-.3l-17.7 11.1-7.6-2.4c-1.6-.5-1.7-1.6.3-2.4z" fill="#fff"/></svg>';
+  var SVG_SHARE = '<svg viewBox="0 0 64 64"><defs><linearGradient id="shg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset="1" stop-color="#1b86e0"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#shg)" stroke="#fff" stroke-width="3"/><g stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M24 33l16-9M24 31l16 9"/></g><g fill="#fff"><circle cx="21" cy="32" r="6"/><circle cx="43" cy="22" r="6"/><circle cx="43" cy="42" r="6"/></g></svg>';
+  var SVG_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  var SVG_CHECK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#566472"/><path d="M6.6 12.4l3.7 3.6 7.1-7.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // icon of each built-in daily task (the 5 bonus tasks you can set up in the admin bot)
+  var BI_ICON = {
+    news: '<div class="tic">' + SVG_TG + '</div>',
+    feed: '<div class="tic"><img alt="" src="ui-i_fish.png"></div>',
+    three: '<div class="tic e">🎣</div>',
+    inv1: '<div class="tic e">🎁</div>',
+    inv3: '<div class="tic">' + SVG_SHARE + '</div>'
+  };
+  function newsLink() {
+    var k = (CFG.tasks || []).filter(function (x) { return x.id === 'news'; })[0];
+    return (k && k.link) || CFG0.NEWS || (CFG0.LINKS && CFG0.LINKS.official) || ('https://t.me/' + CFG0.BOT);
+  }
+  var bGo = function (a, id) { return '<button class="gb" ' + tg(a, id) + '>' + esc(t('go')) + SVG_CHEV + '</button>'; };
+  var bClaim = function (a, id) { return '<button class="gb y" ' + tg(a, id) + '>' + esc(t('claim')) + '</button>'; };
+  var bDone = function () { return '<button class="gb dn" disabled>' + SVG_CHECK + esc(t('done')) + '</button>'; };
+  var bWait = function (a, id, until) { return '<button class="gb c wt" data-until="' + until + '" ' + tg(a, id) + '>' + esc(t('tk_wait', { n: Math.max(1, Math.ceil((until - Date.now()) / 1000)) })) + '</button>'; };
+  function trow(icon, title, sub, btn) {
+    return '<div class="tr">' + icon + '<div class="ttx"><b>' + title + '</b>' + sub + '</div>' + btn + '</div>';
+  }
+  var rewardPill = function (n) { return '<span class="rw"><img alt="" src="ui-i_gold.png">' + esc(t('rew', { n: num(n) })) + '</span>'; };
+
+  // a task made in the admin bot (Tasks) or bought by a player
   function taskRow(x, cat) {
     var p = G.tpend[x.id], btn;
-    if (x.done) btn = '<button class="bt sm c w" disabled>' + esc(t('done')) + '</button>';
-    else if (x.vt === 'api') btn = '<button class="bt sm w' + (p ? ' c' : '') + '" ' + tg('tkgo', x.id) + '>' + esc(p ? t('tk_check') : t('tk_join')) + '</button>';
-    else if (!p) btn = '<button class="bt sm w" ' + tg('tkgo', x.id) + '>' + esc(t('go')) + '</button>';
+    if (x.done) btn = bDone();
+    else if (x.vt === 'api') btn = p ? '<button class="gb y" style="font-size:17px" ' + tg('tkgo', x.id) + '>' + esc(t('tk_check')) + '</button>' : bGo('tkgo', x.id).replace(esc(t('go')), esc(t('tk_join')));
+    else if (!p) btn = bGo('tkgo', x.id);
     else {
-      var until = p.at + p.wait * 1000, left = Math.ceil((until - Date.now()) / 1000);
-      btn = left > 0
-        ? '<button class="bt sm w c wt" data-until="' + until + '" ' + tg('tkgo', x.id) + '>' + esc(t('tk_wait', { n: left })) + '</button>'
-        : '<button class="bt sm w y" ' + tg('tkgo', x.id) + '>' + esc(t('claim')) + '</button>';
+      var until = p.at + p.wait * 1000;
+      btn = until - Date.now() > 0 ? bWait('tkgo', x.id, until) : bClaim('tkgo', x.id);
     }
-    return '<div class="tk"><div class="ic">' + (x.vt === 'api' ? '📣' : CAT_ICON[cat] || '⭐') + '</div><div class="tx"><b>' + esc(x.title) + (x.mine ? '<span class="tag">' + esc(t('tk_mine')) + '</span>' : '') + '</b><small>' + esc(t('rew', { n: x.reward })) + (x.daily && cat !== 'daily' ? ' · ↻' : '') + '</small></div>' + btn + '</div>';
+    var icon = x.vt === 'api' ? '<div class="tic">' + SVG_TG + '</div>' : '<div class="tic e">' + (CAT_ICON[cat] || '⭐') + '</div>';
+    return trow(icon, esc(x.title) + (x.mine ? '<span class="tag">' + esc(t('tk_mine')) + '</span>' : ''), rewardPill(x.reward) + (x.daily && cat !== 'daily' ? ' <span style="color:#5a7aa5;font-size:14px">↻</span>' : ''), btn);
   }
   function taskList(cat) {
     var c = G.tl[cat];
-    if (!c || (!c.items && c.loading)) return '<div class="cd note" style="text-align:center">' + esc(t('tk_load')) + '</div>';
-    if (!c.items || !c.items.length) return cat === 'daily' ? '' : '<div class="cd note" style="text-align:center">' + esc(t('tk_none')) + '</div>';
-    return '<div class="cd">' + c.items.map(function (x) { return taskRow(x, cat); }).join('') + '</div>';
+    if (!c || (!c.items && c.loading)) return '<div class="tmsg">' + esc(t('tk_load')) + '</div>';
+    if (!c.items || !c.items.length) return cat === 'daily' ? '' : '<div class="tmsg">' + esc(t('tk_none')) + '</div>';
+    return c.items.map(function (x) { return taskRow(x, cat); }).join('');
   }
 
-  function dailyV() {
+  // the 7-day login bonus (rewards come from the admin bot)
+  function loginCard() {
     var R = CFG.daily, ok = st.lastDay === today();
-    return ''+
-      '<div class="cd"><div class="row" style="justify-content:space-between"><div><b style="font:400 26px var(--hf)">' + esc(t('dlogin')) + '</b><div style="color:var(--mute);font-size:14px">' + esc(ok ? t('claimed') : t('claimnow')) + '</div></div><button class="bt sm" ' + (ok ? 'disabled' : '') + ' ' + tg('daily') + '>' + (ok ? '✓' : esc(t('claim'))) + '</button></div>' +
-      '<div class="days">' + R.map(function (r, i) { return '<div class="dy ' + (i < st.streak ? 'on' : i === 6 ? 'l' : '') + '">' + esc(t('day', { n: i + 1 })) + '<b>' + (i < st.streak ? '✓' : r) + '</b></div>'; }).join('') + '</div></div>' +
-      '<div class="cd">' + CFG.tasks.map(function (k) {
-        var done = st.done[k.id];
-        return '<div class="tk"><div class="ic">' + (TASK_ICON[k.id] || '⭐') + '</div><span>' + esc(t('t_' + k.id)) + '<br><small>' + esc(t('rew', { n: k.reward })) + '</small></span><button class="bt sm c" ' + (done ? 'disabled' : '') + ' ' + tg('task', k.id) + '>' + esc(done ? t('done') : taskReady(k.id) ? t('claim') : t('go')) + '</button></div>';
-      }).join('') + '</div>' + taskList('daily');
+    return '<div class="tlg"><div class="tl1"><div class="tic e">📅</div><div class="ttx"><b>' + esc(t('dlogin')) + '</b><small>' + esc(ok ? t('claimed') : t('claimnow')) + '</small></div>' + (ok ? bDone() : bClaim('daily')) + '</div>' +
+      '<div class="tdays">' + R.map(function (r, i) { return '<div class="td ' + (i < st.streak ? 'on' : i === 6 ? 'l' : '') + '">' + esc(t('day', { n: i + 1 })) + '<b>' + (i < st.streak ? '✓' : r) + '</b></div>'; }).join('') + '</div></div>';
   }
+  // the 5 built-in daily tasks: not finished first, finished last (rewards / on-off come from the admin bot)
+  function builtinTasks() {
+    var list = (CFG.tasks || []).filter(function (k) { return !st.done[k.id]; }).concat((CFG.tasks || []).filter(function (k) { return st.done[k.id]; }));
+    return list.map(function (k) {
+      var btn, p = G.tpend[k.id];
+      if (st.done[k.id]) btn = bDone();
+      else if (k.id === 'news') btn = !p ? bGo('task', k.id) : (p.at + p.wait * 1000 - Date.now() > 0 ? bWait('task', k.id, p.at + p.wait * 1000) : bClaim('task', k.id));
+      else btn = taskReady(k.id) ? bClaim('task', k.id) : bGo('task', k.id);
+      return trow(BI_ICON[k.id] || '<div class="tic e">⭐</div>', esc(t('t_' + k.id)), rewardPill(k.reward), btn);
+    }).join('');
+  }
+
+  function dailyV() { return loginCard() + builtinTasks() + taskList('daily'); }
 
   function partnerV() {
     var c = CFG.tk && CFG.tk.tgrass, h = '';
     if (c) {
       var g = G.tgr || {};
-      h += '<div class="cd"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font:400 22px var(--hf)">⭐ ' + esc(t('part_t')) + '</b><div class="note" style="margin:2px 0 8px">' + esc(t('part_sub', { a: c.min, b: c.max })) + '</div></div>' + (g.limit ? '<span class="tag">' + esc(t('part_used', { u: g.used, l: g.limit })) + '</span>' : '') + '</div>';
+      h += '<div class="tcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font:400 22px var(--hf)">⭐ ' + esc(t('part_t')) + '</b><div class="note" style="margin:2px 0 8px">' + esc(t('part_sub', { a: c.min, b: c.max })) + '</div></div>' + (g.limit ? '<span class="tag">' + esc(t('part_used', { u: g.used, l: g.limit })) + '</span>' : '') + '</div>';
       if (g.offers && g.offers.length) {
         h += g.offers.map(function (o, i) { return '<div class="ofr"><span>' + (o.type === 'channel' ? '📣 ' : '🤖 ') + esc(o.title || o.link.replace(/^https?:\/\//, '')) + '</span><button class="bt sm c" ' + tg('tgopen', i) + '>' + esc(t('part_open')) + '</button></div>'; }).join('') +
           '<button class="bt sm y" style="width:100%;margin-top:10px" ' + tg('tgcheck') + '>' + esc(t('tk_check')) + '</button>';
@@ -612,16 +728,21 @@
 
   function earnV() {
     return '<div class="note">' + esc(t('earn_sub')) + '</div>' + taskList('earn') +
-      (CFG.adsOn ? '<div class="cd"><div class="tk"><div class="ic">🎬</div><div class="tx"><b>' + esc(t('earn_ads')) + '</b><small>' + esc(t('earn_ads2')) + '</small></div><button class="bt sm w" ' + tg('toshop') + '>' + esc(t('go')) + '</button></div></div>' : '');
+      (CFG.adsOn ? trow('<div class="tic e">🎬</div>', esc(t('earn_ads')), '<small>' + esc(t('earn_ads2')) + '</small>', bGo('toshop')) : '');
+  }
+
+  function tkHead() {
+    return '<div class="tkh"><div class="ttree">🌳</div><div class="tfish"><img alt="" src="' + S.ch + '"><i class="tspl"></i></div>' +
+      '<div class="tsign"><em>👑</em><div class="tpl"><h1><span>Pond</span><span class="y">Master</span></h1></div><div class="trib">' + esc(t('dsub')) + '</div></div><div class="thouse">🏡</div></div>';
   }
 
   function taskV() {
     if (G.tsub === 'create') return createV();
     var body = G.tcat === 'daily' ? dailyV() : G.tcat === 'partner' ? partnerV() : G.tcat === 'earn' ? earnV() : taskList('exclusive');
-    return '<div class="pg">' + hd(t('tktitle'), t('dsub')) + '<div class="bd">' +
-      '<button class="mk" ' + tg('tkopen') + '><span class="mi">➕</span><span><b>' + esc(t('mk')) + '</b><small>' + esc(t('mksub')) + '</small></span></button>' +
-      '<div class="ctabs">' + CATS.map(function (c) { return '<button class="ct' + (c === G.tcat ? ' on' : '') + '" ' + tg('tcatset', c) + '><i>' + CAT_ICON[c] + '</i>' + esc(t(CAT_KEY[c])) + '</button>'; }).join('') + '</div>' +
-      body + '</div></div>';
+    return '<div class="pg tkp">' + tkHead() + '<div class="tkb">' +
+      '<div class="tkt">' + CATS.map(function (c) { return '<button class="tt' + (c === G.tcat ? ' on' : '') + '" ' + tg('tcatset', c) + '><i>' + CAT_ICON[c] + '</i><span>' + esc(t(CAT_KEY[c])) + '</span></button>'; }).join('') +
+      '<button class="tt add" ' + tg('tkopen') + '><i>+</i><span>' + esc(t('addtask')) + '</span></button></div>' +
+      '<div class="tkl">' + body + '</div><div class="tfoot"><span class="lt">🪷</span><i class="lp l1"></i><i class="lp l2"></i><i class="fe"></i></div></div></div>';
   }
 
   // ----- Create Task -----
