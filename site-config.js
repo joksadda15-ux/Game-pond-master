@@ -5,6 +5,7 @@ window.PM_CONFIG = {
   BOT: 'Pond_master_bot',                    // bot username (without @)
   APP: 'Play',                               // mini app short name from BotFather
   ADSGRAM_BLOCK: '',                         // Adsgram block id from adsgram.ai (rewarded ad block). Used by the Feed shop ads + the Adsgram daily task
+  ADSGRAM_TASK_BLOCK: '',                    // Adsgram TASK block id (format task-123, only 1 per account). Empty = the Special Ad Task card is hidden
   GIGA_ID: '',                               // Giga Pub project id (dashboard of gigapub). Used by the Giga Pub daily task
   PRIVACY: '',                               // optional full link of your Privacy Policy page. Empty = privacy.html next to index.html
   SUPPORT: 'https://t.me/Zero_team_Q_A',     // Support channel (Profile > Support)
