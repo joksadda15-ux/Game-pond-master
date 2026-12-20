@@ -4,37 +4,20 @@
 //   Ads.watch('giga')     -> Giga Pub (needs GIGA_ID in site-config.js; the Giga script is loaded from here)
 //   Ads.watch('adexium')  -> Adexium  (needs ADEXIUM_WID in site-config.js + the adexium-widget script in index.html)
 //   Ads.interstitial()    -> Adsgram interstitial (ADSGRAM_INT_BLOCK, id like int-12345), used when the player buys feed and every minute on the Pond page (see game.js)
-// Without a block / project id a 10 second DEMO ad is shown. The server only accepts ads when ADS_ENABLED=1,
-// so keep that OFF until the real ad networks are connected.
+// A network without its id in site-config.js shows no ad (the player just sees "Ad was not completed").
+// The server only accepts ads when ADS_ENABLED=1 is set on Render.
 (function (w) {
   'use strict';
   function cfg() { return w.PM_CONFIG || {}; }
 
-  function demo() {
-    return new Promise(function (resolve) {
-      var d = document.createElement('div');
-      d.className = 'modal';
-      d.style.alignItems = 'center';
-      var left = 10;
-      d.innerHTML = '<div class="sheet" style="border-radius:26px;margin:0 20px;text-align:center"><h3>Ad (demo)</h3><div style="font:400 54px var(--hf)" id="adn">10</div></div>';
-      document.getElementById('app').appendChild(d);
-      var iv = setInterval(function () {
-        left--;
-        var n = d.querySelector('#adn'); if (n) n.textContent = left;
-        if (left <= 0) { clearInterval(iv); d.remove(); resolve(true); }
-      }, 1000);
-    });
-  }
-
   // ---------- Adsgram ----------
   function adsgram() {
     var id = cfg().ADSGRAM_BLOCK;
-    if (id && w.Adsgram) {
-      try {
-        return w.Adsgram.init({ blockId: String(id) }).show().then(function () { return true; }, function () { return false; });
-      } catch (e) { return Promise.resolve(false); }
-    }
-    return demo();
+    w.Ads.reason = '';
+    if (!id || !w.Adsgram) { w.Ads.reason = 'load'; return Promise.resolve(false); }
+    try {
+      return w.Adsgram.init({ blockId: String(id) }).show().then(function () { return true; }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
   }
 
   // ---------- Giga Pub ----------
@@ -54,7 +37,7 @@
   }
   function giga() {
     var id = cfg().GIGA_ID;
-    if (!id) return demo();
+    if (!id) return Promise.resolve(false);
     return loadGiga(id).then(function (ok) {
       if (!ok) return false;
       // showGiga() resolves when the ad was watched and rejects when it was skipped / no ad is available
@@ -82,7 +65,7 @@
   function adexium() {
     var id = cfg().ADEXIUM_WID;
     w.Ads.reason = '';
-    if (!id) return demo();
+    if (!id) { w.Ads.reason = 'load'; return Promise.resolve(false); }
     if (typeof w.AdexiumWidget !== 'function') { w.Ads.reason = 'load'; return Promise.resolve(false); }
     try { if (!adx) adx = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial', debug: !!cfg().ADEXIUM_DEBUG }); } catch (e) { w.Ads.reason = 'load'; return Promise.resolve(false); }
     var a = adx;
