@@ -9,6 +9,7 @@ window.PM_CONFIG = {
   GIGA_ID: '9776',                             // Giga Pub project id (dashboard of gigapub). Used by the Giga Pub daily task
   ADSGRAM_INT_BLOCK: 'int-66538',            // Adsgram INTERSTITIAL block id: one ad each time a fish is fed
   ADEXIUM_WID: 'c5508ad1-f83a-4b73-a363-c9d31286085f', // Adexium placement id (WID) for the Adexium daily task
+  ADEXIUM_DEBUG: false,                      // true = Adexium shows TEST ads on every request. Use it once to check the integration, then set false
   GIGA_LINK: 'https://link.gigapub.tech/l/kdcx7j32',   // Giga Pub smart link (daily task, 2 times a day). Empty = task hidden
   PRIVACY: '',                               // optional full link of your Privacy Policy page. Empty = privacy.html next to index.html
   SUPPORT: 'https://t.me/Zero_team_Q_A',     // Support channel (Profile > Support)
