@@ -3,7 +3,7 @@
 //   Ads.watch('adsgram')  -> Adsgram  (needs ADSGRAM_BLOCK in site-config.js + the sad.min.js script in index.html)
 //   Ads.watch('giga')     -> Giga Pub (needs GIGA_ID in site-config.js; the Giga script is loaded from here)
 //   Ads.watch('adexium')  -> Adexium  (needs ADEXIUM_WID in site-config.js + the adexium-widget script in index.html)
-//   Ads.interstitial()    -> Adsgram interstitial (ADSGRAM_INT_BLOCK, id like int-12345), used once per fish feeding
+//   Ads.interstitial()    -> Adsgram interstitial (ADSGRAM_INT_BLOCK, id like int-12345), used when the player buys feed and every minute on the Pond page (see game.js)
 // Without a block / project id a 10 second DEMO ad is shown. The server only accepts ads when ADS_ENABLED=1,
 // so keep that OFF until the real ad networks are connected.
 (function (w) {
@@ -76,33 +76,39 @@
   }
 
   // ---------- Adexium (rewarded interstitial, button mode - no autoMode, so no random popups) ----------
+  // Ads.reason tells WHY the last ad failed: 'load' (script blocked) | 'noad' (no ad for this user / placement not approved yet)
+  //   | 'err' (request failed) | 'closed' (closed before the end). game.js shows a matching message.
   var adx = null;
   function adexium() {
     var id = cfg().ADEXIUM_WID;
+    w.Ads.reason = '';
     if (!id) return demo();
-    if (typeof w.AdexiumWidget !== 'function') return Promise.resolve(false);
-    try { if (!adx) adx = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial' }); } catch (e) { return Promise.resolve(false); }
+    if (typeof w.AdexiumWidget !== 'function') { w.Ads.reason = 'load'; return Promise.resolve(false); }
+    try { if (!adx) adx = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial', debug: !!cfg().ADEXIUM_DEBUG }); } catch (e) { w.Ads.reason = 'load'; return Promise.resolve(false); }
     var a = adx;
     return new Promise(function (resolve) {
       var fin = false, completed = false, hs = {}, timer = null;
-      function end(ok) {
+      function end(ok, why) {
         if (fin) return; fin = true; clearTimeout(timer);
         Object.keys(hs).forEach(function (ev) { try { a.off(ev, hs[ev]); } catch (e) { /* ignore */ } });
+        w.Ads.reason = ok ? '' : (why || 'closed');
+        try { console.log('[Adexium] result:', ok ? 'rewarded' : 'failed (' + w.Ads.reason + ')'); } catch (e) { /* ignore */ }
         resolve(ok);
       }
-      hs.adReceived = function (ads) { try { a.displayAd(ads); } catch (e) { end(false); } };
-      hs.noAdFound = function () { end(false); };
-      hs.requestAdError = function () { end(false); };
+      hs.adReceived = function (ads) { try { console.log('[Adexium] ad received'); a.displayAd(ads); } catch (e) { end(false, 'err'); } };
+      hs.noAdFound = function () { end(false, 'noad'); };
+      hs.requestAdError = function () { end(false, 'err'); };
       hs.adPlaybackCompleted = function () { completed = true; setTimeout(function () { end(true); }, 4000); };
-      hs.adClosed = function () { setTimeout(function () { end(completed); }, 300); };
+      hs.adRedirected = function () { completed = true; setTimeout(function () { end(true); }, 1500); }; // the player tapped the ad: counts as watched
+      hs.adClosed = function () { setTimeout(function () { end(completed, 'closed'); }, 1500); };
       Object.keys(hs).forEach(function (ev) { a.on(ev, hs[ev]); });
-      timer = setTimeout(function () { end(false); }, 90000);
-      try { a.requestRewardedAd('interstitial'); } catch (e) { end(false); }
+      timer = setTimeout(function () { end(false, 'noad'); }, 30000); // nothing happened for 30 s = no ad
+      try { var r = a.requestRewardedAd('interstitial'); if (r && r.catch) r.catch(function () { end(false, 'err'); }); } catch (e) { end(false, 'err'); }
     });
   }
 
   function watch(net) {
     return net === 'giga' ? giga() : net === 'adexium' ? adexium() : adsgram();
   }
-  w.Ads = { watch: watch, interstitial: interstitial };
+  w.Ads = { watch: watch, interstitial: interstitial, reason: '' };
 })(window);
