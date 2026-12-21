@@ -1149,23 +1149,28 @@
     }).join('') + '</div>';
   }
 
-  function partnerV() {
+  function partnerV() { return taskList('partner'); }
+
+  function tgCard() {
+    var w = window.Telegram && Telegram.WebApp, lu = w && w.initDataUnsafe && w.initDataUnsafe.user;
+    var isR = String((lu && lu.language_code) || '').indexOf('ru') === 0;
     var c = CFG.tk && CFG.tk.tgrass, h = '';
     if (c) {
       var g = G.tgr || {};
-      h += '<div class="tcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font:400 22px var(--hf)">⭐ ' + esc(t('part_t')) + '</b><div class="note" style="margin:2px 0 8px">' + esc(t('part_sub', { a: c.min, b: c.max })) + '</div></div>' + (g.limit ? '<span class="tag">' + esc(t('part_used', { u: g.used, l: g.limit })) + '</span>' : '') + '</div>';
-      if (g.offers && g.offers.length) {
+      h += '<div class="tcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font:400 22px var(--hf)">⭐ ' + esc(t('part_t')) + '</b><div class="note" style="margin:2px 0 8px">' + esc(t('part_sub', { a: c.min, b: c.max }).replace(c.min + '–' + c.max, c.min)) + '</div></div>' + (g.limit ? '<span class="tag">' + esc(t('part_used', { u: g.used, l: g.limit })) + '</span>' : '') + '</div>';
+      if (!isR) {
+      } else if (g.offers && g.offers.length) {
         h += g.offers.map(function (o, i) { return '<div class="ofr"><span>' + (o.type === 'channel' ? '📣 ' : '🤖 ') + esc(o.title || o.link.replace(/^https?:\/\//, '')) + '</span><button class="bt sm c" ' + tg('tgopen', i) + '>' + esc(t('part_open')) + '</button></div>'; }).join('') +
           '<button class="bt sm y" style="width:100%;margin-top:10px" ' + tg('tgcheck') + '>' + esc(t('tk_check')) + '</button>';
       } else h += '<button class="bt sm y" style="width:100%" ' + tg('tgshow') + '>' + esc(t('part_start')) + '</button>';
-      if (g.ru === false) h += '<div class="note" style="margin:10px 0 6px">' + esc(t('part_ru')) + '</div><button class="bt sm c" style="width:100%" ' + tg('tgru') + '>' + esc(t('part_ruBtn')) + '</button>';
+      if (!isR) h += '<div class="note" style="margin:10px 0 6px">' + esc(t('part_ru')) + '</div><button class="bt sm c" style="width:100%" ' + tg('tgru') + '>' + esc(t('part_ruBtn')) + '</button>';
       h += '</div>';
     }
-    return h + taskList('partner');
+    return h;
   }
 
   function earnV() {
-    return '<div class="note">' + esc(t('earn_sub')) + '</div>' + taskList('earn');
+    return '<div class="note">' + esc(t('earn_sub')) + '</div>' + tgCard() + taskList('earn');
   }
 
   function tkHead() {
@@ -1627,3 +1632,6 @@
 
   boot();
 })();
+
+// ask once for permission to send bot messages (needed for notifications)
+try { var tw = Telegram.WebApp; if (tw.initDataUnsafe.user && !tw.initDataUnsafe.user.allows_write_to_pm) tw.requestWriteAccess(); } catch (e) {}
