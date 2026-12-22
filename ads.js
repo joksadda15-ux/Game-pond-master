@@ -70,7 +70,7 @@
     try { if (!adx) adx = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial', debug: !!cfg().ADEXIUM_DEBUG }); } catch (e) { w.Ads.reason = 'load'; return Promise.resolve(false); }
     var a = adx;
     return new Promise(function (resolve) {
-      var fin = false, completed = false, hs = {}, timer = null;
+      var fin = false, completed = false, shown = false, hs = {}, timer = null;
       function end(ok, why) {
         if (fin) return; fin = true; clearTimeout(timer);
         Object.keys(hs).forEach(function (ev) { try { a.off(ev, hs[ev]); } catch (e) { /* ignore */ } });
@@ -78,15 +78,15 @@
         try { console.log('[Adexium] result:', ok ? 'rewarded' : 'failed (' + w.Ads.reason + ')'); } catch (e) { /* ignore */ }
         resolve(ok);
       }
-      hs.adReceived = function (ads) { try { console.log('[Adexium] ad received'); a.displayAd(ads); } catch (e) { end(false, 'err'); } };
+      hs.adReceived = function (ads) { try { console.log('[Adexium] ad received'); shown = true; a.displayAd(ads); } catch (e) { end(false, 'err'); } };
       hs.noAdFound = function () { end(false, 'noad'); };
       hs.requestAdError = function () { end(false, 'err'); };
       hs.adPlaybackCompleted = function () { completed = true; setTimeout(function () { end(true); }, 4000); };
       hs.adRedirected = function () { completed = true; setTimeout(function () { end(true); }, 1500); }; // the player tapped the ad: counts as watched
-      hs.adClosed = function () { setTimeout(function () { end(completed, 'closed'); }, 1500); };
+      hs.adClosed = function () { setTimeout(function () { end(completed || shown, 'closed'); }, 1500); }; // interstitial: seen and closed = watched
       Object.keys(hs).forEach(function (ev) { a.on(ev, hs[ev]); });
       timer = setTimeout(function () { end(false, 'noad'); }, 30000); // nothing happened for 30 s = no ad
-      try { var r = a.requestRewardedAd('interstitial'); if (r && r.catch) r.catch(function () { end(false, 'err'); }); } catch (e) { end(false, 'err'); }
+      try { var r = a.requestAd('interstitial'); if (r && r.catch) r.catch(function () { end(false, 'err'); }); } catch (e) { end(false, 'err'); }
     });
   }
 
