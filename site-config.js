@@ -1,26 +1,65 @@
-// FILE PATH: /site-config.js  (put directly in the main page of repo: pond master (game repo), no folder)
-// (file: site-config.js) The only file you need to edit if the API address or bot name changes.
-window.PM_CONFIG = {
-  API_BASE: 'https://api.pondmaster.click', // address of your server (Render) - no slash at the end
-  BOT: 'Pond_master_bot',                    // bot username (without @)
-  APP: 'Play',                               // mini app short name from BotFather
-  ADSGRAM_BLOCK: '66537',                         // Adsgram block id from adsgram.ai (rewarded ad block). Used by the Feed shop ads + the Adsgram daily task
-  ADSGRAM_TASK_BLOCK: 'task-66539',                    // Adsgram TASK block id (format task-123, only 1 per account). Empty = the Special Ad Task card is hidden
-  GIGA_ID: '9776',                             // Giga Pub project id (dashboard of gigapub). Used by the Giga Pub daily task
-  ADSGRAM_INT_BLOCK: 'int-66538',            // Adsgram INTERSTITIAL block id: one ad each time a fish is fed
-  ADEXIUM_WID: 'c5508ad1-f83a-4b73-a363-c9d31286085f', // Adexium placement id (WID) for the Adexium daily task
-  TURNSTILE_SITE_KEY: '0x4AAAAAAG4QvRFuI_nqu9aJ',                    // Cloudflare Turnstile SITE key (public). New players must pass this check. Empty = no check
-  ADEXIUM_DEBUG: false,                      // true = Adexium shows TEST ads on every request. Use it once to check the integration, then set false
-  GIGA_LINK: 'https://link.gigapub.tech/l/kdcx7j32',   // Giga Pub smart link (daily task, 2 times a day). Empty = task hidden
-  PRIVACY: '',                               // optional full link of your Privacy Policy page. Empty = privacy.html next to index.html
-  SUPPORT: 'https://t.me/Zero_team_Q_A',     // Support channel (Profile > Support)
-  NEWS: 'https://t.me/team_zeroo',           // default link of the "Check in on our news channel" task (the admin can change it in the bot: Daily & Bonus)
-  TASK_TOP: 0,                               // extra space (px) above the Tasks header if Telegram's Close bar still covers it, e.g. 56. 0 = automatic
-  ADD_TASK: true,                            // Tasks page "Add Task" button: true = opens the Create Task (TON payment) page. Set false to show "coming soon" again
-  LINKS: {                                   // channels shown at the bottom of the Profile page
-    support: 'https://t.me/Zero_team_Q_A',
-    payout: 'https://t.me/pond_master_payout',
-    promo: 'https://t.me/Zero_Team_reedem',
-    official: 'https://t.me/team_zeroo'
-  }
-};
+// FILE PATH: /config.js  (put directly in the main page of repo: pondmaster-api (server repo), no folder)
+'use strict';
+// Settings are read from "Environment Variables" (set on Render, never written in code).
+
+function list(v, fallback) {
+  return (v || fallback)
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function load(env = process.env) {
+  const ipSource = (env.IP_SOURCE || 'cf').toLowerCase();
+  return {
+    port: Number(env.PORT) || 3000,
+    botToken: env.BOT_TOKEN || '',
+    mongoUri: env.MONGODB_URI || '',
+    dbName: env.DB_NAME || 'pondmaster',
+    allowedOrigins: list(env.ALLOWED_ORIGINS, 'https://pondmaster.click'),
+    // If set, every request must carry header "x-origin-secret: <this value>".
+    // Cloudflare adds it for you (see guide), so nobody can attack the server directly.
+    originSecret: env.ORIGIN_SECRET || '',
+    ipSource: ['cf', 'xff', 'socket'].includes(ipSource) ? ipSource : 'cf',
+    authMaxAgeSec: Number(env.AUTH_MAX_AGE_SEC) || 86400,
+    // limits (per minute / per 10 seconds)
+    ipPerMin: Number(env.IP_PER_MIN) || 600,
+    userPer10s: Number(env.USER_PER_10S) || 30,
+    // Deposit (TON). Leave DEPOSIT_ADDRESS empty to switch deposits off.
+    depositAddress: (env.DEPOSIT_ADDRESS || '').trim(),
+    tonApiKey: env.TONCENTER_KEY || '', // optional (free key from @tonapibot) - avoids rate limits
+    coinPerTon: Number(env.COIN_PER_TON) || 25000, // gold coins per 1 TON (10,000 gold = $1, so set this to TON price in USD x 10,000)
+    // Ads (Adsgram is approved): set ADS_ENABLED=1 on Render to switch the "watch ad" buttons on.
+    adsEnabled: env.ADS_ENABLED === '1',
+    // Admin panel (Telegram bot). ADMIN_ID = your numeric Telegram id (several: 111,222).
+    adminIds: list(env.ADMIN_ID, ''),
+    // Secret word Telegram sends with every webhook call (set it with set-webhook.js). Letters, digits, _ and - only.
+    webhookSecret: env.WEBHOOK_SECRET || '',
+    // Partner tasks (Tgrass). Leave empty to hide the sponsor card. Key comes from tgrass.space
+    tgrassKey: env.TGRASS_API_KEY || '',
+    // New-player check (Cloudflare Turnstile). Secret key from the Cloudflare dashboard > Turnstile. Empty = no check.
+    turnstileSecret: env.TURNSTILE_SECRET || '',
+    adsgramSecret: env.ADSGRAM_SECRET || '', // secret word in the Adsgram Reward URL
+    adsgramS2s: env.ADSGRAM_S2S === '1', // 1 = an Adsgram reward is paid only after Adsgram confirmed it (server to server)
+    // Account limits per device / per internet address (IP). 0 = no limit. Mobile networks share IPs, so the IP limit is higher.
+    maxPerDevice: env.MAX_ACCOUNTS_PER_DEVICE === undefined ? 2 : Math.max(0, Number(env.MAX_ACCOUNTS_PER_DEVICE) || 0),
+    // Same phone, different Telegram accounts: accounts with the same phone fingerprint AND the same internet address. 0 = off.
+    maxPerFp: env.MAX_ACCOUNTS_PER_FP === undefined ? 2 : Math.max(0, Number(env.MAX_ACCOUNTS_PER_FP) || 0),
+    maxPerIp: env.MAX_ACCOUNTS_PER_IP === undefined ? 5 : Math.max(0, Number(env.MAX_ACCOUNTS_PER_IP) || 0),
+    gameUrl: env.GAME_URL || 'https://pondmaster.click',
+    // Promo codes made in the admin bot are posted here automatically (the bot must be admin of this channel).
+    promoChannel: env.PROMO_CHANNEL || '@Zero_Team_reedem',
+    // Link used by the button under the promo post in the channel (opens the mini app inside Telegram).
+    botLink: env.BOT_LINK || 'https://t.me/Pond_master_bot/Play',
+    proofChannel: env.PROOF_CHANNEL || '@pond_master_pay', // paid withdrawals are posted here (the bot must be admin of this channel). Write off to stop.
+  };
+}
+
+function problems(cfg) {
+  const p = [];
+  if (!cfg.botToken) p.push('BOT_TOKEN is missing');
+  if (!cfg.mongoUri) p.push('MONGODB_URI is missing');
+  return p;
+}
+
+module.exports = { load, problems };
