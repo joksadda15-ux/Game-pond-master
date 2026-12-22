@@ -211,6 +211,12 @@
   var now = function () { return Date.now() + offset; };
   var today = function () { return new Date(now()).toISOString().slice(0, 10); };
   var num = function (n) { return Number(n).toLocaleString('en'); };
+  // short form for the small boxes at the top: 950, 1K, 1.1K, 28.5K, 1.2M (always rounded DOWN, never shows more than the player has)
+  var short = function (n) {
+    n = Math.floor(Number(n) || 0);
+    var u = n >= 1e9 ? [1e9, 'B'] : n >= 1e6 ? [1e6, 'M'] : n >= 1e3 ? [1e3, 'K'] : null;
+    return u ? Math.floor(n / (u[0] / 10)) / 10 + u[1] : String(n);
+  };
   var fname = function (f) { return t('f_' + f.id) === 'f_' + f.id ? f.n : t('f_' + f.id); };
 
   var FEEDS = [];
@@ -345,6 +351,7 @@
     ME = r.me;
     buildFish();
     setState(r);
+    preloadTasks(); // get the task lists ready before the player opens the Tasks page
   }
 
   function fatal(title, msg, button) {
@@ -889,7 +896,7 @@
     return '<div class="scene"><div class="sp"><div id="pw" class="pw"></div>' +
       '<button class="hit gear" ' + tg('settings') + ' aria-label="settings"></button>' +
       '<button class="hit tgb" ' + tg('news') + ' aria-label="telegram"></button>' +
-      '<div class="hud3">' + pill('ui-i_gold.png', 'hc', num(st.coins), t('gold')) + pill('ui-i_pond.png', 'hp', pnum(st.pnd), '$POND') +
+      '<div class="hud3">' + pill('ui-i_gold.png', 'hc', short(st.coins), t('gold')) + pill('ui-i_pond.png', 'hp', short(st.pnd), '$POND') +
       pill('ui-i_fish.png', 'hf', st.fishes.length + ' / ' + CFG.maxFish, t('fish')) + '</div>' +
       (st.fishes.length ? '' : '<div class="empty">' + esc(t('empty')) + '</div>') +
       '<div class="cb"><button class="fdb" ' + tg('feed') + ' aria-label="feed"><img alt="" src="ui-i_feed.png"><span>' + esc(t('feed')) + '</span></button>' +
@@ -929,8 +936,8 @@
       '<div class="sign"><span class="lf l">' + SH.leaf + '</span><span class="lf r">' + SH.leaf + '</span>' + h1 + '<div class="rbn">' + esc(sub) + '</div></div>' +
       '<div class="hs">' + SH.house + '</div>' +
       '<button class="x" ' + tg('go', 'pond') + ' aria-label="close">' + SH.x + '</button></div>';
-    var cur = '<div class="cur"><div class="cpl"><img alt="" src="ui-i_gold.png"><b>' + num(st.coins) + '</b><button ' + tg('go', 'profile') + ' aria-label="+">+</button></div>' +
-      '<div class="cpl g2"><img alt="" src="ui-i_pond.png"><b><small>$POND</small>' + pnum(st.pnd) + '</b><button ' + tg('go', 'profile') + ' aria-label="+">+</button></div></div>';
+    var cur = '<div class="cur"><div class="cpl"><img alt="" src="ui-i_gold.png"><b>' + short(st.coins) + '</b><button ' + tg('go', 'profile') + ' aria-label="+">+</button></div>' +
+      '<div class="cpl g2"><img alt="" src="ui-i_pond.png"><b><small>$POND</small>' + short(st.pnd) + '</b><button ' + tg('go', 'profile') + ' aria-label="+">+</button></div></div>';
     var seg = '<div class="stab"><button class="' + (isFeed ? '' : 'on') + '" ' + tg('shoptab', 'fish') + '>' + SH.fishT + esc(t('fish')) + '</button><button class="' + (isFeed ? 'on' : '') + '" ' + tg('shoptab', 'feed') + '>' + SH.wheat + esc(t('feedshop')) + '</button></div>';
     var list = !isFeed ? FISH.map(function (f) {
       var lim = (CFG.fishMax && CFG.fishMax[f.id] !== undefined) ? CFG.fishMax[f.id] : CFG.perType, have = owned(f.id), full = have >= lim;
@@ -1016,19 +1023,32 @@
       document.body.classList.remove('busy');
     }
   }
+  // the last task lists are kept on the phone, so the page opens at once and is refreshed in the background
+  var tkKey = function () { return 'pm_tk_' + ((TG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.id) || 0); };
+  var readTasks = function () { try { return JSON.parse(localStorage.getItem(tkKey()) || '{}') || {}; } catch (e) { return {}; } };
+  function saveTasks(cat, c) {
+    try { var all = readTasks(); all[cat] = { items: c.items, pages: c.pages }; localStorage.setItem(tkKey(), JSON.stringify(all)); } catch (e) { /* storage full or blocked */ }
+  }
+  function preloadTasks() {
+    var all = readTasks();
+    CATS.forEach(function (cat) {
+      if (!G.tl[cat] && all[cat] && Array.isArray(all[cat].items)) G.tl[cat] = { items: all[cat].items, pages: all[cat].pages || 1, page: 0, at: 0 };
+      loadTasks(cat);
+    });
+  }
   async function loadTasks(cat) {
     cat = cat || G.tcat;
     var c = G.tl[cat] = G.tl[cat] || {};
     if (c.loading) return;
     c.loading = true;
     try {
-      var r = await Api.post('/api/tasks', { cat: cat, page: c.page || 0 });
+      var r = await Api.post('/api/tasks', { cat: cat, page: c.page || 0 }, { timeout: 9000, retries: 2 });
       c.items = r.tasks || [];
       c.page = r.page || 0;
       c.pages = r.pages || 1;
       c.err = false;
+      if (!c.page) saveTasks(cat, c);
     } catch (e) {
-      c.items = c.items || [];
       c.err = true;
     }
     c.loading = false;
@@ -1081,14 +1101,17 @@
       btn = until - Date.now() > 0 ? bWait('tkgo', x.id, until) : bClaim('tkgo', x.id);
     }
     // logo picked by the admin (Telegram photo or image link); without one the old icon is shown
-    var icon = x.logo ? '<div class="tic lg2"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="' + esc(x.logo) + '"></div>' :
+    var icon = x.logo ? '<div class="tic lg2"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="' + esc(x.logo.charAt(0) === '/' ? String(CFG0.API_BASE || '').replace(/\/+$/, '') + x.logo : x.logo) + '"></div>' :
       x.vt === 'api' ? '<div class="tic">' + SVG_TG + '</div>' : '<div class="tic e">' + (CAT_ICON[cat] || '⭐') + '</div>';
     return trow(icon, esc(x.title) + (x.mine ? '<span class="tag">' + esc(t('tk_mine')) + '</span>' : ''), rewardPill(x.reward) + (x.daily && cat !== 'daily' ? ' <span style="color:#5a7aa5;font-size:14px">↻</span>' : ''), btn);
   }
   function taskList(cat) {
     var c = G.tl[cat];
-    if (!c || (!c.items && c.loading)) return '<div class="tmsg">' + esc(t('tk_load')) + '</div>';
-    if (!c.items || !c.items.length) return cat === 'daily' ? '' : '<div class="tmsg">' + esc(t('tk_none')) + '</div>';
+    if (!c || !c.items) {
+      if (c && c.err && !c.loading) return '<div class="tmsg">' + esc(I18N.msg('No connection to server')) + '<br><button class="bt sm y" ' + tg('tcatset', cat) + '>↻</button></div>';
+      return '<div class="tmsg">' + esc(t('tk_load')) + '</div>';
+    }
+    if (!c.items.length) return cat === 'daily' ? '' : '<div class="tmsg">' + esc(t('tk_none')) + '</div>';
     return c.items.map(function (x) { return taskRow(x, cat); }).join('') + pgBar('tpage', '', c.page || 0, c.pages || 1);
   }
 
@@ -1177,7 +1200,9 @@ function partnerV() { return taskList('partner'); }
   }
 
   function earnV() {
-    return '<div class="note">' + esc(t('earn_sub')) + '</div>' + tgCard() + taskList('earn');
+    var card = tgCard(), c = G.tl.earn;
+    var empty = card && c && c.items && !c.items.length; // the sponsor card is there: no "No tasks here yet" under it
+    return '<div class="note">' + esc(t('earn_sub')) + '</div>' + card + (empty ? '' : taskList('earn'));
   }
 
   function tkHead() {
@@ -1581,8 +1606,8 @@ function partnerV() { return taskList('partner'); }
   }
   function refreshHud() {
     var a = $('#hc'), b = $('#hf'), p = $('#hp');
-    if (a) a.textContent = num(st.coins);
-    if (p) p.textContent = pnum(st.pnd);
+    if (a) a.textContent = short(st.coins);
+    if (p) p.textContent = short(st.pnd);
     if (b) b.textContent = st.fishes.length + ' / ' + CFG.maxFish;
     tick();
   }
