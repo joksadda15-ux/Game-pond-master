@@ -90,8 +90,27 @@
     });
   }
 
+  // plain (no reward) Adexium interstitial, used after collecting the pond
+  function adexiumInt() {
+    var id = cfg().ADEXIUM_WID;
+    if (!id || typeof w.AdexiumWidget !== 'function') return Promise.resolve(false);
+    try { if (!adx) adx = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial', debug: !!cfg().ADEXIUM_DEBUG }); } catch (e) { return Promise.resolve(false); }
+    var a = adx;
+    return new Promise(function (res) {
+      var fin = false, hs = {}, tm;
+      function end(ok) { if (fin) return; fin = true; clearTimeout(tm); Object.keys(hs).forEach(function (ev) { try { a.off(ev, hs[ev]); } catch (e) { /* ignore */ } }); res(ok); }
+      hs.adReceived = function (ads) { try { a.displayAd(ads); } catch (e) { end(false); } };
+      hs.noAdFound = function () { end(false); };
+      hs.requestAdError = function () { end(false); };
+      hs.adClosed = function () { end(true); };
+      Object.keys(hs).forEach(function (ev) { a.on(ev, hs[ev]); });
+      tm = setTimeout(function () { end(false); }, 15000);
+      try { a.requestAd('interstitial'); } catch (e) { end(false); }
+    });
+  }
+
   function watch(net) {
     return net === 'giga' ? giga() : net === 'adexium' ? adexium() : adsgram();
   }
-  w.Ads = { watch: watch, interstitial: interstitial, reason: '' };
+  w.Ads = { watch: watch, interstitial: interstitial, adexiumInt: adexiumInt, reason: '' };
 })(window);
