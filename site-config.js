@@ -5,6 +5,7 @@ window.PM_CONFIG = {
   BOT: 'Pond_master_bot',                    // bot username (without @)
   APP: 'Play',                               // mini app short name from BotFather
   ADSGRAM_BLOCK: '66537',                         // Adsgram block id from adsgram.ai (rewarded ad block). Used by the Feed shop ads + the Adsgram daily task
+  ADSGRAM_POND_BLOCK: '',                        // Adsgram REWARD block for ponds 4-6 (its Reward URL ends with &type=pond). Empty = ADSGRAM_BLOCK is used
   ADSGRAM_TASK_BLOCK: 'task-66539',                    // Adsgram TASK block id (format task-123, only 1 per account). Empty = the Special Ad Task card is hidden
   GIGA_ID: '9776',                             // Giga Pub project id (dashboard of gigapub). Used by the Giga Pub daily task
   ADSGRAM_INT_BLOCK: 'int-66538',            // Adsgram INTERSTITIAL block id: one ad each time a fish is fed
