@@ -109,8 +109,18 @@
     });
   }
 
+  // Adsgram rewarded ad of one given block (ponds 4-6 use their own block with its own Reward URL)
+  var rewCtl = {};
+  function reward(id) {
+    if (!id || !w.Adsgram) return Promise.resolve(false);
+    try {
+      if (!rewCtl[id]) rewCtl[id] = w.Adsgram.init({ blockId: String(id) });
+      return rewCtl[id].show().then(function () { return true; }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+
   function watch(net) {
     return net === 'giga' ? giga() : net === 'adexium' ? adexium() : adsgram();
   }
-  w.Ads = { watch: watch, interstitial: interstitial, adexiumInt: adexiumInt, reason: '' };
+  w.Ads = { watch: watch, reward: reward, interstitial: interstitial, adexiumInt: adexiumInt, reason: '' };
 })(window);
