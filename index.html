@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#2a6e12">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style id="ld-css">
 .load.ld{position:absolute;inset:0;overflow:hidden;display:block;gap:0;padding:0;background:#1f8fe0 url(ui-loading.jpg) center/cover no-repeat;container-type:size;font-family:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif}
@@ -27,10 +27,10 @@
 // Loading screen: progress % + small rotating game tips (own tiny script so it works before the game code is ready)
 (function () {
   var TIPS = {
-    en: ['Feed your fish regularly to earn more $POND!', 'Each fish eats for 10 minutes, then you get the reward.', 'Fed fish stay happy for 3 hours and give more $POND.', 'Tap Collect after your fish finish eating.', 'Better feed gives a bigger $POND reward.', 'You can own up to 2 of each fish type.', 'Claim your daily login gold every day!', 'Invite friends: gold and a free Clownfish for each one.', 'You also earn 5% of the gold your friends buy.', 'Finish tasks to earn extra gold.', 'Keep an eye on the hungry counter in your pond.', 'Hungry fish are sad fish. Feed them on time!'],
-    bn: ['নিয়মিত মাছকে খাওয়ান, বেশি $POND আয় করুন!', 'প্রতিটি মাছ ১০ মিনিট ধরে খায়, তারপর রিওয়ার্ড পাবেন।', 'খাওয়ানো মাছ ৩ ঘণ্টা খুশি থাকে ও বেশি $POND দেয়।', 'মাছের খাওয়া শেষ হলে Collect চাপুন।', 'ভালো খাবারে $POND বেশি পাওয়া যায়।', 'প্রতি ধরনের মাছ সর্বোচ্চ ২টি রাখা যায়।', 'রোজ দৈনিক লগইন গোল্ড নিন!', 'বন্ধুকে ডাকুন: প্রতিজনে গোল্ড ও ফ্রি ক্লাউনফিশ।', 'বন্ধুরা গোল্ড কিনলে তার ৫% আপনিও পাবেন।', 'টাস্ক শেষ করে বাড়তি গোল্ড নিন।', 'পুকুরের ক্ষুধার্ত সংখ্যাটা খেয়াল রাখুন।', 'ক্ষুধার্ত মাছ মন খারাপ করে। সময়মতো খাওয়ান!'],
-    hi: ['मछलियों को नियमित खिलाएँ, ज़्यादा $POND कमाएँ!', 'हर मछली 30 मिनट में एक बार खा सकती है।', 'खिलाई मछली 3 घंटे खुश रहती है और ज़्यादा $POND देती है।', 'मछली के खाने के बाद Collect दबाएँ।', 'बेहतर खाने से ज़्यादा $POND मिलता है।', 'हर तरह की ज़्यादा से ज़्यादा 2 मछली रख सकते हैं।', 'रोज़ डेली लॉगिन गोल्ड लें!', 'दोस्त बुलाएँ: हर एक पर गोल्ड और फ्री क्लाउनफिश।', 'दोस्त गोल्ड ख़रीदें तो उसका 5% आपको भी मिलेगा।', 'टास्क पूरे करें और एक्स्ट्रा गोल्ड पाएँ।', 'तालाब में भूखी मछलियों की गिनती पर नज़र रखें।', 'भूखी मछली उदास रहती है। समय पर खिलाएँ!'],
-    ru: ['Кормите рыбок регулярно и зарабатывайте больше $POND!', 'Каждая рыбка ест раз в 30 минут.', 'Накормленная рыбка счастлива 3 часа и даёт больше $POND.', 'Нажмите Collect, когда рыбки поедят.', 'Лучший корм даёт больше $POND.', 'Рыб каждого вида можно иметь до 2.', 'Забирайте ежедневное золото за вход!', 'Приглашайте друзей: золото и рыба-клоун за каждого.', 'Вы также получаете 5% золота, что покупают друзья.', 'Выполняйте задания и получайте больше золота.', 'Следите за счётчиком голодных рыб в пруду.', 'Голодная рыбка грустит. Кормите вовремя!']
+    en: ["Feed every fish of a pond to start it.", "Each pond has its own time: from 1 to 12 hours.", "Tap Collect under a pond when it is ready.", "Every fish eats only its own feed.", "You can keep up to 3 fish in a pond.", "More fish in a pond means more $POND.", "Claim your daily login gold every day!", "Finish tasks to earn extra gold."],
+    bn: ["পুকুরের সব মাছকে খাওয়ালে কাজ শুরু হয়।", "প্রতিটা পুকুরের সময় আলাদা: ১ থেকে ১২ ঘণ্টা।", "তৈরি হলে পুকুরের নিচে Collect চাপুন।", "প্রতিটা মাছ শুধু নিজের খাবার খায়।", "প্রতি পুকুরে সর্বোচ্চ ৩টা মাছ রাখা যায়।", "পুকুরে মাছ বেশি হলে $POND বেশি।", "রোজ দৈনিক লগইন গোল্ড নিন!", "টাস্ক শেষ করে বাড়তি গোল্ড নিন।"],
+    hi: ["तालाब की हर मछली को खिलाएँ, तभी काम शुरू होगा।", "हर तालाब का समय अलग है: 1 से 12 घंटे।", "तैयार होने पर तालाब के नीचे Collect दबाएँ।", "हर मछली सिर्फ़ अपना खाना खाती है।", "एक तालाब में 3 मछली तक रख सकते हैं।", "तालाब में ज़्यादा मछली, ज़्यादा $POND।", "रोज़ डेली लॉगिन गोल्ड लें!", "टास्क पूरे करें और एक्स्ट्रा गोल्ड पाएँ।"],
+    ru: ["Покормите всех рыб пруда, чтобы он заработал.", "У каждого пруда своё время: от 1 до 12 часов.", "Когда пруд готов, нажмите Collect под ним.", "Каждая рыбка ест только свой корм.", "В пруду может быть до 3 рыб.", "Больше рыб в пруду, больше $POND.", "Забирайте ежедневное золото за вход!", "Выполняйте задания и получайте больше золота."]
   };
   var TX = { en: ['Loading…', 'Waking up the pond, please wait…', 'Tip: '], bn: ['লোড হচ্ছে…', 'পুকুর জাগানো হচ্ছে, একটু অপেক্ষা করুন…', 'টিপ: '], hi: ['लोड हो रहा है…', 'तालाब जगाया जा रहा है, कृपया रुकें…', 'टिप: '], ru: ['Загрузка…', 'Будим пруд, пожалуйста, подождите…', 'Совет: '] };
   function lang() {
@@ -65,15 +65,15 @@
   tick(); setInterval(tick, 150); setInterval(nextTip, 3800);
 })();
 </script>
-<script src="site-config.js?v=2"></script>
+<script src="site-config.js?v=3"></script>
 <script src="images.js"></script>
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=5"></script>
 <script src="sound.js"></script>
 <script src="pond.js"></script>
 <script src="water.js"></script>
 <script src="api-client.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
-<script src="ads.js?v=3"></script>
-<script src="game.js?v=4"></script>
+<script src="ads.js?v=4"></script>
+<script src="game.js?v=6"></script>
 </body></html>
