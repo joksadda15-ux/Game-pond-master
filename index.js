@@ -67,7 +67,7 @@
 </script>
 <script src="site-config.js?v=3"></script>
 <script src="images.js"></script>
-<script src="i18n.js?v=8"></script>
+<script src="i18n.js?v=9"></script>
 <script src="sound.js"></script>
 <script src="pond.js"></script>
 <script src="water.js"></script>
@@ -75,5 +75,5 @@
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <script src="ads.js?v=5"></script>
-<script src="game.js?v=11"></script>
+<script src="game.js?v=12"></script>
 </body></html>
