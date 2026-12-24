@@ -90,7 +90,7 @@
     });
   }
 
-  // plain (no reward) Adexium interstitial, used after collecting the pond
+  // plain (no reward) Adexium interstitial, part of the Pond page popup
   function adexiumInt() {
     var id = cfg().ADEXIUM_WID;
     if (!id || typeof w.AdexiumWidget !== 'function') return Promise.resolve(false);
@@ -99,7 +99,7 @@
     return new Promise(function (res) {
       var fin = false, hs = {}, tm;
       function end(ok) { if (fin) return; fin = true; clearTimeout(tm); Object.keys(hs).forEach(function (ev) { try { a.off(ev, hs[ev]); } catch (e) { /* ignore */ } }); res(ok); }
-      hs.adReceived = function (ads) { try { a.displayAd(ads); } catch (e) { end(false); } };
+      hs.adReceived = function (ads) { clearTimeout(tm); tm = setTimeout(function () { end(true); }, 45000); try { a.displayAd(ads); } catch (e) { end(false); } }; // an ad is on screen: not "no ad"
       hs.noAdFound = function () { end(false); };
       hs.requestAdError = function () { end(false); };
       hs.adClosed = function () { end(true); };
