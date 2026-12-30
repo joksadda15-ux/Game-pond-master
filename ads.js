@@ -122,5 +122,48 @@
   function watch(net) {
     return net === 'giga' ? giga() : net === 'adexium' ? adexium() : adsgram();
   }
-  w.Ads = { watch: watch, reward: reward, interstitial: interstitial, adexiumInt: adexiumInt, reason: '' };
+  // Every ad goes through here, so we know if an ad is on screen now and when the last one ended
+  function tracked(fn) {
+    return function () {
+      w.Ads.busy++;
+      function done() { w.Ads.busy--; w.Ads.lastEnd = Date.now(); }
+      return fn.apply(null, arguments).then(function (v) { done(); return v; }, function (e) { done(); throw e; });
+    };
+  }
+
+  // The automatic Adexium ad (game.js calls it). It has its own widget, so it never mixes with the ads the player asks for.
+  // canShow() is asked again when the ad arrives: if something else started meanwhile, the ad is not shown.
+  var autoW = null;
+  function autoAd(canShow) {
+    var id = cfg().ADEXIUM_WID;
+    if (!id || typeof w.AdexiumWidget !== 'function') return Promise.resolve(false);
+    try { if (!autoW) autoW = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial', debug: !!cfg().ADEXIUM_DEBUG }); } catch (e) { return Promise.resolve(false); }
+    var a = autoW;
+    return new Promise(function (res) {
+      var fin = false, shown = false, hs = {}, tm = null;
+      function end() {
+        if (fin) return; fin = true; clearTimeout(tm);
+        Object.keys(hs).forEach(function (ev) { try { a.off(ev, hs[ev]); } catch (e) { /* ignore */ } });
+        if (shown) { w.Ads.busy--; w.Ads.lastEnd = Date.now(); }
+        res(shown);
+      }
+      hs.adReceived = function (ads) {
+        if (fin || shown) return;
+        if (!canShow()) return end();
+        shown = true; w.Ads.busy++;
+        clearTimeout(tm); tm = setTimeout(end, 120000); // safety, if the network never says "closed"
+        try { a.displayAd(ads); } catch (e) { end(); }
+      };
+      hs.noAdFound = end;
+      hs.requestAdError = end;
+      hs.adClosed = end; // the player closed the ad: the waiting time starts now
+      hs.adPlaybackCompleted = function () { clearTimeout(tm); tm = setTimeout(end, 15000); };
+      hs.adRedirected = function () { clearTimeout(tm); tm = setTimeout(end, 3000); };
+      Object.keys(hs).forEach(function (ev) { a.on(ev, hs[ev]); });
+      tm = setTimeout(end, 15000); // no answer = no ad
+      try { var r = a.requestAd('interstitial'); if (r && r.catch) r.catch(end); } catch (e) { end(); }
+    });
+  }
+
+  w.Ads = { watch: tracked(watch), reward: tracked(reward), interstitial: tracked(interstitial), adexiumInt: tracked(adexiumInt), autoAd: autoAd, busy: 0, lastEnd: Date.now(), reason: '' };
 })(window);
