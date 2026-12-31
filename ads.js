@@ -53,7 +53,7 @@
     try {
       if (!intCtl) intCtl = w.Adsgram.init({ blockId: String(id) });
       var show = intCtl.show().then(function () { return true; }, function () { return false; });
-      var cap = new Promise(function (r) { setTimeout(function () { r(false); }, 45000); }); // never hang the game
+      var cap = new Promise(function (r) { setTimeout(function () { r(false); }, 120000); }); // never hang the game (long: the player may click the ad and come back)
       return Promise.race([show, cap]);
     } catch (e) { return Promise.resolve(false); }
   }
