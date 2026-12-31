@@ -41,7 +41,8 @@
     return loadGiga(id).then(function (ok) {
       if (!ok) return false;
       // showGiga() resolves when the ad was watched and rejects when it was skipped / no ad is available
-      return Promise.resolve(w.showGiga()).then(function () { return true; }, function () { return false; });
+      var asked = Date.now();
+      return Promise.resolve(w.showGiga()).then(function () { w.Ads.seen = Date.now() - asked; return true; }, function () { return false; });
     });
   }
 
@@ -57,7 +58,8 @@
         if (intCtl.addEventListener) intCtl.addEventListener('onStart', function () { w.Ads.intStart = Date.now(); });
       }
       w.Ads.intStart = 0;
-      var show = intCtl.show().then(function () { return true; }, function () { return false; });
+      var asked = Date.now();
+      var show = intCtl.show().then(function () { w.Ads.seen = Date.now() - (w.Ads.intStart || asked); return true; }, function () { return false; });
       var cap = new Promise(function (r) { setTimeout(function () { r(false); }, 120000); }); // never hang the game (long: the player may click the ad and come back)
       return Promise.race([show, cap]);
     } catch (e) { return Promise.resolve(false); }
@@ -75,20 +77,21 @@
     try { if (!adx) adx = new w.AdexiumWidget({ wid: String(id), adFormat: 'interstitial', debug: !!cfg().ADEXIUM_DEBUG }); } catch (e) { w.Ads.reason = 'load'; return Promise.resolve(false); }
     var a = adx;
     return new Promise(function (resolve) {
-      var fin = false, completed = false, shown = false, hs = {}, timer = null;
+      var fin = false, completed = false, shown = false, hs = {}, timer = null, at = 0, closedAt = 0, clicked = false;
       function end(ok, why) {
         if (fin) return; fin = true; clearTimeout(timer);
         Object.keys(hs).forEach(function (ev) { try { a.off(ev, hs[ev]); } catch (e) { /* ignore */ } });
         w.Ads.reason = ok ? '' : (why || 'closed');
+        w.Ads.seen = clicked ? 10000 : at ? (closedAt || Date.now()) - at : 0; // clicked the ad = counts in full
         try { console.log('[Adexium] result:', ok ? 'rewarded' : 'failed (' + w.Ads.reason + ')'); } catch (e) { /* ignore */ }
         resolve(ok);
       }
-      hs.adReceived = function (ads) { try { console.log('[Adexium] ad received'); shown = true; a.displayAd(ads); } catch (e) { end(false, 'err'); } };
+      hs.adReceived = function (ads) { try { console.log('[Adexium] ad received'); shown = true; at = Date.now(); a.displayAd(ads); } catch (e) { end(false, 'err'); } };
       hs.noAdFound = function () { end(false, 'noad'); };
       hs.requestAdError = function () { end(false, 'err'); };
       hs.adPlaybackCompleted = function () { completed = true; setTimeout(function () { end(true); }, 4000); };
-      hs.adRedirected = function () { completed = true; setTimeout(function () { end(true); }, 1500); }; // the player tapped the ad: counts as watched
-      hs.adClosed = function () { setTimeout(function () { end(completed || shown, 'closed'); }, 1500); }; // interstitial: seen and closed = watched
+      hs.adRedirected = function () { completed = true; clicked = true; setTimeout(function () { end(true); }, 1500); }; // the player tapped the ad: counts as watched
+      hs.adClosed = function () { closedAt = Date.now(); setTimeout(function () { end(completed || shown, 'closed'); }, 1500); }; // interstitial: seen and closed = watched
       Object.keys(hs).forEach(function (ev) { a.on(ev, hs[ev]); });
       timer = setTimeout(function () { end(false, 'noad'); }, 30000); // nothing happened for 30 s = no ad
       try { var r = a.requestAd('interstitial'); if (r && r.catch) r.catch(function () { end(false, 'err'); }); } catch (e) { end(false, 'err'); }
@@ -170,5 +173,5 @@
     });
   }
 
-  w.Ads = { watch: tracked(watch), reward: tracked(reward), interstitial: tracked(interstitial), adexiumInt: tracked(adexiumInt), autoAd: autoAd, busy: 0, lastEnd: Date.now(), intStart: 0, reason: '' };
+  w.Ads = { watch: tracked(watch), reward: tracked(reward), interstitial: tracked(interstitial), adexiumInt: tracked(adexiumInt), autoAd: autoAd, busy: 0, lastEnd: Date.now(), intStart: 0, seen: 0, reason: '' };
 })(window);
