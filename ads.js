@@ -51,7 +51,12 @@
     var id = cfg().ADSGRAM_INT_BLOCK;
     if (!id || !w.Adsgram) return Promise.resolve(false);
     try {
-      if (!intCtl) intCtl = w.Adsgram.init({ blockId: String(id) });
+      if (!intCtl) {
+        intCtl = w.Adsgram.init({ blockId: String(id) });
+        // note the moment the ad really appears: the 10 second rule must not count the loading time
+        if (intCtl.addEventListener) intCtl.addEventListener('onStart', function () { w.Ads.intStart = Date.now(); });
+      }
+      w.Ads.intStart = 0;
       var show = intCtl.show().then(function () { return true; }, function () { return false; });
       var cap = new Promise(function (r) { setTimeout(function () { r(false); }, 120000); }); // never hang the game (long: the player may click the ad and come back)
       return Promise.race([show, cap]);
@@ -165,5 +170,5 @@
     });
   }
 
-  w.Ads = { watch: tracked(watch), reward: tracked(reward), interstitial: tracked(interstitial), adexiumInt: tracked(adexiumInt), autoAd: autoAd, busy: 0, lastEnd: Date.now(), reason: '' };
+  w.Ads = { watch: tracked(watch), reward: tracked(reward), interstitial: tracked(interstitial), adexiumInt: tracked(adexiumInt), autoAd: autoAd, busy: 0, lastEnd: Date.now(), intStart: 0, reason: '' };
 })(window);
