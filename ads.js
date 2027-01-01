@@ -59,7 +59,11 @@
       }
       w.Ads.intStart = 0;
       var asked = Date.now();
-      var show = intCtl.show().then(function () { w.Ads.seen = Date.now() - (w.Ads.intStart || asked); return true; }, function () { return false; });
+      var show = intCtl.show().then(function () { w.Ads.seen = Date.now() - (w.Ads.intStart || asked); return true; }, function (r) {
+        // crossed after it appeared: remember that it WAS on screen, so no other network plays after it
+        if (r && (r.state === 'playing' || r.state === 'destroy' || r.error === false)) w.Ads.intStart = w.Ads.intStart || Date.now();
+        return false;
+      });
       var cap = new Promise(function (r) { setTimeout(function () { r(false); }, 120000); }); // never hang the game (long: the player may click the ad and come back)
       return Promise.race([show, cap]);
     } catch (e) { return Promise.resolve(false); }
@@ -86,14 +90,14 @@
         try { console.log('[Adexium] result:', ok ? 'rewarded' : 'failed (' + w.Ads.reason + ')'); } catch (e) { /* ignore */ }
         resolve(ok);
       }
-      hs.adReceived = function (ads) { try { console.log('[Adexium] ad received'); shown = true; at = Date.now(); a.displayAd(ads); } catch (e) { end(false, 'err'); } };
+      hs.adReceived = function (ads) { try { clearTimeout(timer); timer = setTimeout(function () { end(completed || shown, 'closed'); }, 60000); console.log('[Adexium] ad received'); shown = true; at = Date.now(); a.displayAd(ads); } catch (e) { end(false, 'err'); } };
       hs.noAdFound = function () { end(false, 'noad'); };
       hs.requestAdError = function () { end(false, 'err'); };
       hs.adPlaybackCompleted = function () { completed = true; setTimeout(function () { end(true); }, 4000); };
       hs.adRedirected = function () { completed = true; clicked = true; setTimeout(function () { end(true); }, 1500); }; // the player tapped the ad: counts as watched
       hs.adClosed = function () { closedAt = Date.now(); setTimeout(function () { end(completed || shown, 'closed'); }, 1500); }; // interstitial: seen and closed = watched
       Object.keys(hs).forEach(function (ev) { a.on(ev, hs[ev]); });
-      timer = setTimeout(function () { end(false, 'noad'); }, 30000); // nothing happened for 30 s = no ad
+      timer = setTimeout(function () { end(false, 'noad'); }, 8000); // no ad arrived in 8 s = no ad, try the next network
       try { var r = a.requestAd('interstitial'); if (r && r.catch) r.catch(function () { end(false, 'err'); }); } catch (e) { end(false, 'err'); }
     });
   }
