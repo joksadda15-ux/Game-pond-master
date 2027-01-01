@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pond Master Link</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#06283d;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+.box{width:min(340px,90vw);background:#0b3d5c;border-radius:18px;padding:26px 20px}
+.num{font-size:54px;font-weight:700;margin:14px 0;color:#ffd54a}
+a{display:block;background:#ffb300;color:#222;text-decoration:none;font-weight:700;border-radius:12px;padding:15px;margin-top:14px}
+p{color:#bfe3f5;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="box" id="box"></div>
+<script>
+// ===== You can change these =====
+var ADS = ['https://uplcm.com/4/12615602', 'https://uplcm.com/4/12613769', 'https://uplcm.com/4/12615603'];
+var FINAL_LINK = 'https://t.me/Pond_master_bot/Play'; // where the user goes after 3 pages
+var SECONDS = 10;
+// ================================
+var box = document.getElementById('box'), timer = null;
+function getStep() { try { return Number(sessionStorage.getItem('go_step')) || 0; } catch (e) { return window.goStep || 0; } }
+function setStep(n) { window.goStep = n; try { sessionStorage.setItem('go_step', n); } catch (e) {} }
+function show() {
+  clearInterval(timer);
+  var step = getStep();
+  if (step >= ADS.length) {
+    box.innerHTML = '<h2>✅ Your link is ready</h2><a id="go">Open link</a>';
+    var f = document.getElementById('go');
+    f.href = FINAL_LINK;
+    f.onclick = function () { setStep(0); };
+    return;
+  }
+  var left = SECONDS;
+  box.innerHTML = '<p>Page ' + (step + 1) + ' of ' + ADS.length + '</p><div class="num" id="num">' + left + '</div><p id="msg">Please wait…</p><div id="act"></div>';
+  timer = setInterval(function () {
+    if (document.hidden) return; // the time counts only while this page is on screen
+    left -= 1;
+    document.getElementById('num').textContent = left;
+    if (left > 0) return;
+    clearInterval(timer);
+    document.getElementById('msg').textContent = 'Tap the button. An ad will open, then come back here.';
+    var a = document.createElement('a');
+    a.textContent = 'Open ad and continue';
+    a.href = ADS[step];
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.onclick = function () { setStep(step + 1); setTimeout(show, 500); };
+    document.getElementById('act').appendChild(a);
+  }, 1000);
+}
+window.addEventListener('pageshow', show);
+</script>
+</body>
+</html>
