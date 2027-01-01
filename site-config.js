@@ -12,7 +12,7 @@ window.PM_CONFIG = {
   ADEXIUM_WID: 'c5508ad1-f83a-4b73-a363-c9d31286085f', // Adexium placement id (WID) for the Adexium daily task
   TURNSTILE_SITE_KEY: '0x4AAAAAAG4QvRFuI_nqu9aJ',                    // Cloudflare Turnstile SITE key (public). New players must pass this check. Empty = no check
   ADEXIUM_DEBUG: false,                      // true = Adexium shows TEST ads on every request. Use it once to check the integration, then set false
-  GIGA_LINK: 'https://link.gigapub.tech/l/kdcx7j32',   // Giga Pub smart link (daily task, 2 times a day). Empty = task hidden
+  GIGA_LINK: '', // Giga Pub direct link removed (empty = task hidden)
   PRIVACY: '',                               // optional full link of your Privacy Policy page. Empty = privacy.html next to index.html
   SUPPORT: 'https://t.me/Zero_team_Q_A',     // Support channel (Profile > Support)
   NEWS: 'https://t.me/team_zeroo',           // default link of the "Check in on our news channel" task (the admin can change it in the bot: Daily & Bonus)
